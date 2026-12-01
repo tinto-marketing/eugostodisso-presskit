@@ -167,12 +167,31 @@ section{position:relative}
 
 /* BOOKING + DOWNLOADS */
 #booking{background:var(--marinho);padding:2vw var(--pad) 8vw}
-.bcard{position:relative;max-width:1180px;margin:6vw auto 0;border-radius:var(--R);background:var(--neon);padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3vw;align-items:end}
-.bcard h2{font-size:clamp(34px,5.4vw,84px);margin-bottom:.3em}
-.bcard p{font-family:var(--serif);font-size:clamp(18px,1.7vw,25px);max-width:20em;margin-bottom:1.4em}
-.bcard .bt{display:flex;gap:8px;flex-wrap:wrap}
-.bcard .who{position:relative;align-self:stretch;min-height:240px}
-.bcard .who img{position:absolute;right:-4%;bottom:calc(-1*clamp(28px,5vw,72px));height:136%;width:auto;max-width:none}
+.bcard{position:relative;max-width:1180px;margin:6vw auto 0;border-radius:var(--R);background:var(--neon);padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3vw;align-items:end}
+.bcard h2{font-size:clamp(40px,7vw,112px);line-height:.88;margin-bottom:.22em}
+.bcard h2 i{display:block;font-family:var(--serif);font-style:normal;font-weight:400;text-transform:none;font-size:.78em;letter-spacing:-.01em;color:var(--rosa)}
+.bcard p{font-family:var(--serif);font-size:clamp(18px,1.7vw,25px);max-width:18em;margin-bottom:1em}
+.bcard .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.3em}
+.bcard .tags span{padding:7px 14px;border-radius:99px;border:2px solid var(--preto);font-size:11px;font-weight:700;text-transform:uppercase}
+.bcard .ct{display:grid;gap:8px;max-width:520px}
+.ctl{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:16px 22px;border-radius:30px;background:var(--preto);color:#fff;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ctl::before{content:"";position:absolute;inset:0;background:var(--rosa);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.ctl:hover{transform:translateX(6px)}.ctl:hover::before{transform:none}
+.ctl.lite{background:#fff;color:var(--preto)}.ctl.lite::before{background:var(--lilas)}
+.ctl small{display:block;font-size:10px;font-weight:700;text-transform:uppercase;opacity:.65;margin-bottom:3px}
+.ctl b{font-size:clamp(17px,1.9vw,26px);font-weight:900;line-height:1;word-break:break-word}
+.ctl .ar{width:42px;height:42px;border-radius:50%;background:var(--neon);color:var(--preto);display:grid;place-items:center;font-size:18px;font-weight:900;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ctl.lite .ar{background:var(--preto);color:#fff}
+.ctl:hover .ar{transform:rotate(45deg)}
+.bcard .cp{margin-top:10px;background:none;border:0;font:inherit;font-size:12px;font-weight:700;text-transform:uppercase;text-decoration:underline;cursor:pointer;color:var(--preto);padding:6px 2px}
+.bcard .who{position:relative;align-self:stretch;min-height:300px}
+.bcard .who img{position:absolute;right:-4%;bottom:calc(-1*clamp(28px,5vw,72px));height:104%;width:auto;max-width:none}
+.bcard .badge{position:absolute;left:-2%;top:-6%;width:clamp(96px,11vw,150px);aspect-ratio:1;z-index:2}
+.bcard .badge svg{width:100%;height:100%;animation:spin 16s linear infinite}
+.bcard .badge text{font:900 11.5px var(--sans);text-transform:uppercase;fill:var(--preto);letter-spacing:.14em}
+.bcard .badge .sy{position:absolute;inset:30%;background:var(--preto);-webkit-mask:url(assets/symbol.png) center/contain no-repeat;mask:url(assets/symbol.png) center/contain no-repeat}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.bcard .badge svg{animation:none}}
 .dcard{position:relative;max-width:900px;margin:6vw auto 0;border-radius:var(--R);background:var(--pink);padding:clamp(26px,4vw,56px);text-align:center}
 .dcard h2{font-size:clamp(30px,4.6vw,70px);margin-bottom:.25em}
 .dcard p{font-family:var(--serif);font-size:clamp(18px,1.6vw,23px);margin-bottom:1.2em}
@@ -305,9 +324,16 @@ footer{background:var(--rosa);padding:0 var(--pad) var(--pad);overflow:hidden}
 
 <section id="booking">
   <div class="bcard">
-    <div><h2>Chama pra tocar</h2><p>Bookings por WhatsApp ou e-mail.</p>
-      <div class="bt"><a class="btn" href="https://wa.me/5511975739145" target="_blank" rel="noopener">WhatsApp (11) 97573-9145 ↗</a><a class="btn lite" href="mailto:vini@tinto.social">vini@tinto.social</a></div></div>
-    <div class="who"><img src="assets/c_swing.webp" alt="eugostodisso sorrindo num balanço de tecido vermelho" loading="lazy"></div>
+    <div><h2>Chama<i>pra tocar</i></h2><p>Festas, pistas e afters. Manda o dia, o lugar e a ideia que eu respondo.</p>
+      <div class="tags"><span>Festas</span><span>Clubs e pistas</span><span>Afters</span><span>São Paulo e além</span></div>
+      <div class="ct">
+        <a class="ctl" href="https://wa.me/5511975739145?text=Oi%2C%20quero%20fazer%20um%20booking%20com%20o%20eugostodisso." target="_blank" rel="noopener"><span><small>WhatsApp</small><b>(11) 97573-9145</b></span><span class="ar">↗</span></a>
+        <a class="ctl lite" href="mailto:vini@tinto.social?subject=Booking%20eugostodisso"><span><small>E-mail</small><b>vini@tinto.social</b></span><span class="ar">↗</span></a>
+      </div>
+      <button class="cp" data-cp="vini@tinto.social">Copiar e-mail</button></div>
+    <div class="who">
+      <div class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="bc" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#bc">booking aberto · booking aberto · </textPath></text></svg><span class="sy"></span></div>
+      <img src="assets/c_swing.webp" alt="eugostodisso sorrindo num balanço de tecido vermelho" loading="lazy"></div>
   </div>
   <div class="dcard">
     <div class="stk" aria-hidden="true"><span></span></div>
@@ -395,6 +421,7 @@ $$('.btn').forEach(b=>{if(b.children.length||b.closest('.srow'))return;const t=b
 
 /* --- copiar bio --- */
 const bio=mini=>['eugostodisso',...$$('#biotext .bc').filter(c=>!(mini&&c.hasAttribute('data-long'))).map(c=>$('p',c).textContent.trim())].join('\n\n');
+$$('[data-cp]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.cp);say('E-mail copiado')}catch(e){say('Copie: '+b.dataset.cp)}}));
 $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const mini=b.dataset.copy==='mini';try{await navigator.clipboard.writeText(bio(mini));say(mini?'Minibio copiada':'Bio copiada')}catch(e){say('Não deu para copiar aqui: selecione o texto da bio')}}));
 if(!EMBED_OK)$('#dlogo').addEventListener('click',e=>{e.preventDefault();say('Download disponível no site publicado')});
 
