@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eugostodisso — presskit</title>
+<meta name="description" content="Presskit de eugostodisso, DJ de São Paulo. Residente e produtor da Baileárica.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Mozaic";src:url(assets/mozaic-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Mozaic";src:url(assets/mozaic-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Mozaic";src:url(assets/mozaic-900.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{
+  --rosa:#FF2B5C;--creme:#FFF3E4;--preto:#141414;--lilas:#DDB0E8;--azul:#5E9BFF;--cobalto:#2A4BE0;--marinho:#1B0F8C;
+  --neon:#E9FF4A;--menta:#9CF2CF;--pink:#FF8FE0;--manteiga:#EBE08A;
+  --g:12px;--pad:16px;--R:44px;
+  --sans:"Mozaic","Avenir Next","Montserrat",system-ui,sans-serif;--serif:"EB Garamond",Garamond,Georgia,serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--rosa);overflow-x:clip}
+body{font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.4;color:var(--preto);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3{font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+.wm{display:block;width:100%;height:auto;fill:currentColor;overflow:visible}
+:focus-visible{outline:3px solid var(--preto);outline-offset:3px}
+.serif{font-family:var(--serif);font-weight:400;text-transform:none;letter-spacing:0}
+
+/* botão pílula */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.5em;height:56px;padding:0 28px;border-radius:99px;background:var(--preto);color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;text-decoration:none;white-space:nowrap;flex:none;will-change:transform}
+.btn.lite{background:#fff;color:var(--preto)}
+.btn.sm{height:42px;padding:0 18px;font-size:12px}
+.btn::before{content:"";position:absolute;left:var(--px,50%);top:var(--py,50%);width:0;height:0;border-radius:50%;background:var(--hov,var(--neon));transform:translate(-50%,-50%);transition:width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.btn:hover::before{width:520px;height:520px}
+.roll{display:block;position:relative;overflow:hidden;line-height:1.3}
+.roll>span{display:block;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.roll>span+span{position:absolute;left:0;top:100%;color:var(--hovc,var(--preto))}
+.btn:hover .roll>span{transform:translateY(-100%)}
+
+/* topo */
+.top{position:fixed;z-index:50;top:var(--pad);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.top>*{pointer-events:auto}
+.top .home{display:grid;place-items:center;width:64px;height:44px;border-radius:99px;background:var(--rosa);color:var(--preto)}
+.top .home span{display:block;width:26px;height:26px;background:currentColor;-webkit-mask:url(assets/symbol.png) center/contain no-repeat;mask:url(assets/symbol.png) center/contain no-repeat}
+.menu{display:flex;gap:2px;padding:4px;border-radius:99px;background:var(--rosa)}
+.menu a{font-weight:900;font-size:13px;text-transform:uppercase;text-decoration:none;padding:9px 13px;border-radius:99px;transition:background .25s,color .25s}
+.menu a:hover{background:var(--preto);color:#fff}
+
+#loader{display:none}
+.js #loader{display:grid;place-items:center;position:fixed;inset:0;z-index:80;background:var(--rosa);color:var(--creme)}
+#loader .wm{width:min(78vw,1100px)}
+#loader .wrap{clip-path:inset(0 100% 0 0);animation:wipe 1s .1s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes wipe{to{clip-path:inset(-30% 0 -30% 0)}}
+
+section{position:relative}
+.wrap{padding:0 var(--pad)}
+.edge{display:block;width:100%;height:11vw;min-height:60px}
+
+/* HERO */
+#hero{padding:var(--pad) var(--pad) 0}
+.herocard{position:relative;height:calc(100vh - 2*var(--pad));height:calc(100svh - 2*var(--pad));min-height:480px;max-height:920px;border-radius:var(--R);overflow:hidden;background:var(--cobalto);color:#fff}
+.herocard .bg{position:absolute;inset:0 0 -14% 0}
+.herocard .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 7s linear}
+.herocard .bg img.on{opacity:1;transform:scale(1)}
+.dots{position:absolute;z-index:3;left:50%;top:22px;transform:translateX(-50%);display:flex;gap:6px}
+.dots button{width:34px;height:8px;border-radius:9px;background:rgba(255,255,255,.4);transition:background .3s,width .3s}
+.dots button.on{background:#fff;width:54px}
+.herocard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,75,224,.25),rgba(27,15,140,.15) 40%,rgba(27,15,140,.82));mix-blend-mode:multiply;pointer-events:none}
+.herocard .in{position:absolute;z-index:2;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(22px,4vw,52px);display:grid;gap:clamp(12px,1.6vw,22px)}
+.herocard h1{color:var(--creme)}
+.herocard .line{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.herocard .line p{font-weight:700;font-size:clamp(12px,1.1vw,15px);text-transform:uppercase}
+.herocard .line p i{font-family:var(--serif);font-style:normal;font-weight:400;text-transform:none;font-size:1.35em}
+
+/* SETS: lista em pílulas */
+#sets{padding:var(--g) var(--pad) 0}
+.srow{display:flex;gap:var(--g);margin-bottom:var(--g);height:clamp(92px,11.5vw,168px)}
+.srow:nth-child(even){flex-direction:row-reverse}
+.spill{flex:2.1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(18px,3vw,44px);border-radius:999px;background:var(--creme);text-decoration:none;transition:background .35s}
+.spill:hover{background:var(--hv,var(--neon))}
+.spill h3{font-size:clamp(20px,3.4vw,54px);transition:transform .45s cubic-bezier(.2,.9,.2,1);min-width:0}
+.spill:hover h3{transform:translateX(12px)}
+.spill h3 small{display:block;font-family:var(--serif);font-weight:400;text-transform:none;font-size:.42em;line-height:1.1;letter-spacing:0;margin-top:.25em}
+.simg{flex:1;min-width:0;border-radius:999px;overflow:hidden;background:var(--preto)}
+.simg img{width:100%;height:120%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.srow:hover .simg img{transform:scale(1.1)}
+.scplayer{display:none;position:sticky;bottom:var(--pad);z-index:20;margin:0 0 var(--g);border-radius:32px;overflow:hidden;background:var(--creme);box-shadow:0 18px 50px rgba(120,0,30,.35)}
+.scplayer.on{display:block}
+.scplayer iframe{display:block;width:100%;height:166px;border:0}
+.srow.on .spill{background:var(--preto);color:#fff}
+.srow.on .spill .btn{background:var(--neon);color:var(--preto)}
+.spill{cursor:pointer;border:0;font:inherit;color:inherit;text-align:left}
+.spill h3{font-size:clamp(15px,2.5vw,40px);line-height:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
+/* MANIFESTO */
+#manifesto{background:var(--menta);margin-top:8vw;text-align:center;overflow:hidden}
+#manifesto .shape{position:absolute;left:50%;top:50%;width:min(64vw,900px);aspect-ratio:1/1.05;background:var(--rosa);transform:translate(-50%,-50%);clip-path:polygon(4% 0,62% 4%,60% 16%,86% 8%,96% 44%,78% 50%,100% 82%,66% 78%,60% 100%,26% 96%,30% 66%,0 60%,12% 34%,30% 30%,24% 14%,6% 18%)}
+#manifesto .in{position:relative;padding:22vw var(--pad) 20vw}
+#manifesto h2{font-size:clamp(34px,7.6vw,128px)}
+#manifesto h2 .serif{font-size:.86em}
+#manifesto .btn{margin-top:4vw}
+
+/* LUGARES */
+#lugares{background:var(--azul);padding-bottom:6vw}
+#lugares h2,#fotos h2{font-size:clamp(30px,5.2vw,84px)}
+#lugares h2{text-align:center;padding:2vw var(--pad) 4vw}
+.prow{display:flex;flex-wrap:wrap;gap:var(--g);padding:0 var(--pad);margin-bottom:var(--g)}
+.pl{display:flex;align-items:center;height:clamp(52px,6vw,76px);padding:0 clamp(20px,2.6vw,38px);border-radius:999px;background:#fff;font-weight:900;text-transform:uppercase;font-size:clamp(16px,2.3vw,34px);white-space:nowrap;transition:background .3s}
+.pl:hover{background:var(--neon)}
+.pl.tag{background:var(--lilas);font-size:12px;font-weight:700}
+.pl.tag.b{background:var(--neon)}
+.pl.grow{flex:1}
+.pl.dark{background:var(--preto);color:#fff;font-family:var(--serif);font-weight:400;text-transform:none;font-size:clamp(17px,1.9vw,28px)}
+.pl.dark:hover{background:var(--rosa)}
+
+/* FOTOS */
+#fotos{background:var(--rosa);padding:6vw 0 8vw}
+#fotos .head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 var(--pad) 3vw}
+.arrows{display:flex;gap:8px}
+.arr{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--creme);font-size:22px;font-weight:900;transition:background .25s,color .25s}
+.arr:hover{background:var(--preto);color:#fff}
+.rot{overflow:hidden;cursor:grab;touch-action:pan-y}
+.rot.drag{cursor:grabbing}
+.rtrack{display:flex;gap:var(--g);width:max-content;padding:0 var(--pad);will-change:transform}
+.fcard{flex:none;height:clamp(280px,38vw,560px);border-radius:32px;overflow:hidden;background:var(--preto);user-select:none}
+.fcard img{height:100%;width:auto;max-width:none;pointer-events:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.fcard:hover img{transform:scale(1.05)}
+.norot .rot{overflow-x:auto}
+#fotos .dl{display:flex;gap:8px;flex-wrap:wrap;padding:3vw var(--pad) 0}
+
+/* BIO */
+#bio{background:var(--rosa);text-align:center;padding:4vw var(--pad) 12vw}
+#bio .stk{width:clamp(70px,9vw,130px);aspect-ratio:1;margin:0 auto 5vw 12vw;background:var(--preto);-webkit-mask:url(assets/symbol.png) center/contain no-repeat;mask:url(assets/symbol.png) center/contain no-repeat}
+#bio .lbl{font-weight:700;font-size:12px;text-transform:uppercase;margin-bottom:1.6vw}
+#bio h2{font-size:clamp(46px,10vw,170px);margin-bottom:4vw}
+.bgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);text-align:left;max-width:1500px;margin:0 auto}
+.bc{border-radius:var(--R);padding:clamp(22px,3.2vw,48px);background:var(--creme);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(20px,4vw,60px);min-height:clamp(220px,24vw,360px);transition:transform .5s cubic-bezier(.2,1.3,.4,1)}
+.bc:hover{transform:rotate(-1.2deg) scale(1.015)}
+.bc:nth-child(even):hover{transform:rotate(1.2deg) scale(1.015)}
+.bc h3{font-size:clamp(28px,4.2vw,68px)}
+.bc p{font-family:var(--serif);font-size:clamp(18px,1.55vw,24px);line-height:1.3}
+.bc p.xl{font-family:var(--sans);font-weight:900;text-transform:uppercase;font-size:clamp(24px,3.3vw,54px);line-height:.98}
+.bc.c1{grid-column:span 5;background:var(--neon)}.bc.c2{grid-column:span 7}
+.bc.c3{grid-column:span 7;background:var(--preto);color:var(--creme)}.bc.c3 h3{color:var(--pink)}
+.bc.c4{grid-column:span 5;background:var(--menta)}
+#bio .tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:4vw}
+
+/* VIDEO */
+#video{background:var(--lilas);padding:2vw var(--pad) 4vw}
+.vhead{text-align:center;padding:1vw 0 3vw}
+#video h2{font-size:clamp(34px,6.4vw,104px);margin-bottom:.25em}
+.vhead p{font-family:var(--serif);font-size:clamp(18px,1.6vw,24px)}
+.vstage{position:relative;max-width:1180px;margin:0 auto;padding:0 6vw}
+.ytbox{position:relative;z-index:2;aspect-ratio:16/9;border-radius:var(--R);overflow:hidden;background:var(--preto);display:grid;place-items:center;box-shadow:0 30px 70px rgba(60,20,90,.35)}
+.ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poly{position:absolute;width:24%;z-index:3;pointer-events:none}
+.poly.a{left:-5%;bottom:-12%}.poly.b{right:-5%;top:-14%}
+.poly .m{aspect-ratio:4/5;overflow:hidden}
+.poly.a .m{clip-path:polygon(22% 0,100% 14%,86% 72%,60% 100%,0 86%,6% 30%)}
+.poly.b .m{clip-path:polygon(10% 8%,58% 0,100% 22%,90% 100%,34% 92%,0 60%);aspect-ratio:1/1.2}
+.poly img{width:100%;height:116%;object-fit:cover}
+.poly .st{position:absolute;font-weight:900;text-transform:uppercase;font-size:clamp(11px,1.5vw,22px);line-height:.95;color:var(--neon);-webkit-text-stroke:5px var(--preto);paint-order:stroke fill;transform:rotate(-14deg)}
+.poly.a .st{left:22%;bottom:10%}.poly.b .st{right:6%;bottom:16%;transform:rotate(12deg);color:var(--menta)}
+
+/* BOOKING + DOWNLOADS */
+#booking{background:var(--marinho);padding:2vw var(--pad) 8vw}
+.bcard{position:relative;max-width:1180px;margin:6vw auto 0;border-radius:var(--R);background:var(--neon);padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3vw;align-items:end}
+.bcard h2{font-size:clamp(34px,5.4vw,84px);margin-bottom:.3em}
+.bcard p{font-family:var(--serif);font-size:clamp(18px,1.7vw,25px);max-width:20em;margin-bottom:1.4em}
+.bcard .bt{display:flex;gap:8px;flex-wrap:wrap}
+.bcard .who{position:relative;align-self:stretch;min-height:240px}
+.bcard .who img{position:absolute;right:-4%;bottom:calc(-1*clamp(28px,5vw,72px));height:136%;width:auto;max-width:none}
+.dcard{position:relative;max-width:900px;margin:6vw auto 0;border-radius:var(--R);background:var(--pink);padding:clamp(26px,4vw,56px);text-align:center}
+.dcard h2{font-size:clamp(30px,4.6vw,70px);margin-bottom:.25em}
+.dcard p{font-family:var(--serif);font-size:clamp(18px,1.6vw,23px);margin-bottom:1.2em}
+.dcard .bt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dcard .stk{position:absolute;right:-28px;top:-44px;width:clamp(80px,10vw,130px);aspect-ratio:1;border-radius:50%;background:var(--cobalto);display:grid;place-items:center;transform:rotate(12deg)}
+.dcard .stk span{width:56%;height:56%;background:var(--menta);-webkit-mask:url(assets/symbol.png) center/contain no-repeat;mask:url(assets/symbol.png) center/contain no-repeat}
+
+/* FOOTER */
+footer{background:var(--rosa);padding:0 var(--pad) var(--pad);overflow:hidden}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.7fr);gap:var(--g)}
+.fc{border-radius:var(--R);padding:clamp(22px,3vw,40px);background:var(--creme)}
+.fc.links a.big{display:block;width:fit-content;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,62px);line-height:.98;text-decoration:none;transition:transform .4s cubic-bezier(.2,.9,.2,1),color .25s}
+.fc.links a.big:hover{transform:translateX(14px);color:var(--rosa)}
+.fc .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.fc.dark{background:var(--marinho);color:#fff}
+.fc.dark h3{font-size:clamp(20px,2.2vw,32px);margin-bottom:.5em;color:var(--neon)}
+.fc.dark p{font-weight:700;font-size:14px}
+.fc.pic{padding:0;overflow:hidden;position:relative;min-height:260px;background:var(--preto)}
+.fc.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fwm{color:var(--preto);margin:5vw -3vw 2vw}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:700;font-size:11px;text-transform:uppercase}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--preto);color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;padding:12px 18px;border-radius:99px;z-index:75;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:820px){
+  :root{--g:8px;--pad:10px;--R:30px}
+  .menu a{padding:8px 9px;font-size:11px}.top .home{width:48px;height:38px}
+  .btn{height:46px;padding:0 20px;font-size:12px}
+  .srow{height:84px}.spill{flex:2.6;padding:0 8px 0 20px}.spill .btn{height:40px;padding:0 14px}
+  .vstage{padding:0}.poly{width:30%}.poly.a{bottom:-22%}.poly.b{top:-24%}#video{padding-bottom:16vw}
+  .bcard{grid-template-columns:1fr}.bcard .who{min-height:54vw}.bcard .who img{height:118%;right:0}
+  .fgrid{grid-template-columns:1fr}.bc{grid-column:1/-1!important;min-height:0}
+  .arr{width:46px;height:46px}
+  #bio .stk{margin-left:6vw}
+}
+@media (prefers-reduced-motion:reduce){#loader .wrap{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wm" viewBox="0 0 4096 845"><path fill-rule="evenodd" d="m2772.5 0.5c9.3 0.2 14.4 0.8 18 2 2.8 1 6.2 2.6 7.8 3.6 1.5 1.1 3.4 3.4 4.3 5.1 1.3 2.6 1.5 4.9 1 10.8-0.4 4.1-1.3 13.8-2.1 21.5-0.8 7.7-2.1 24.3-3 37-0.8 12.6-2 43.9-2.6 69.5-0.8 31.2-1 76.3-0.5 137.5 0.4 50 1.1 106.3 1.6 125 0.5 18.7 1.6 39.4 2.4 46 0.8 6.6 2.5 16.5 3.7 22 1.2 5.5 3.4 13.8 4.9 18.5 1.6 4.7 4.2 11.6 5.8 15.5 1.7 3.8 5.1 10.7 7.6 15.2 2.5 4.6 4.6 9.2 4.6 10.3 0 1.1 0.3 2.2 0.8 2.5 0.4 0.2 1.7-2.4 2.9-5.8 1.2-3.4 3.8-10.7 5.9-16.2 2-5.5 5.6-15.7 8-22.8 2.4-7 5.2-17.1 6.2-22.5 1.5-8.4 1.7-16.1 1.6-59.7-0.1-29.4-0.6-56-1.3-64.5-0.7-8-1.9-18.3-2.7-23-0.8-4.7-2.4-12.1-3.5-16.5-1.1-4.4-4-12.1-6.4-17-2.7-5.5-6.7-11.7-10.4-16-3.4-3.9-7.4-9.5-8.9-12.5-1.9-4-2.8-7.5-3.1-12.5-0.3-6.1 0.1-8 2.8-14.5 1.8-4.3 5.2-9.9 7.9-13.1 2.6-3 7-7.5 9.7-9.9 2.8-2.3 7-5.7 9.4-7.4 2.5-1.7 6.5-4.3 9-5.8 2.6-1.5 7.7-4.4 11.6-6.3 3.8-2 11-5.4 16-7.5 4.9-2.1 14.4-5.6 21-7.8 6.6-2.2 15.1-4.8 19-5.7 3.8-0.9 11.5-2.5 17-3.5 5.5-1.1 15.2-2.3 21.5-2.8 6.3-0.4 15.5-0.4 20.5 0 4.9 0.4 11 1.5 13.5 2.5 2.5 0.9 5.7 2.6 7.2 3.7 1.6 1.2 3.6 3.9 4.5 6.1 1.6 3.8 1.6 4.7 0 16.5-0.9 6.9-2.4 19-3.2 27-0.8 8-2 22.1-2.6 31.5-0.7 9.3-1.5 30-1.8 46-0.3 15.9-0.3 39.3 0.1 52 0.4 12.6 1.2 44.1 1.7 70 0.8 40.5 1.2 48.3 2.9 56.5 1.1 5.2 4.6 16.5 7.7 25 3.1 8.5 7.2 19.8 9.1 25 2.7 7.2 3.6 11.7 4 18.5 0.6 8.7 0.5 9.2-2.8 15.4-2 3.9-5.5 8.3-8.8 11.4-3 2.7-8.2 6.4-11.5 8.3-3.3 1.8-9.8 4.7-14.5 6.4-4.7 1.7-12.1 4-16.5 5-4.4 1-13 2.7-19 3.6-7.4 1.2-16.7 1.8-28.5 1.8-11.8 0-21.1-0.6-28.5-1.8-6.1-0.9-14.4-2.6-18.5-3.7-4.1-1.1-10.7-3.3-14.5-4.8-3.9-1.5-10.1-4.8-13.9-7.2-3.8-2.4-8.9-6.7-11.4-9.4-2.4-2.8-5.1-6.6-6-8.5-0.8-1.9-1.8-5.5-2.8-12.5l-2.6 5c-1.4 2.7-4.7 7.3-7.4 10.1-2.7 2.8-7.4 6.9-10.4 9.1-3 2.3-8.2 5.6-11.5 7.3-3.3 1.8-9.8 4.8-14.5 6.7-4.7 1.8-11.2 4.1-14.5 5-3.3 0.8-9.4 2.2-13.5 2.9-4.1 0.8-12 1.7-17.5 2-7.1 0.5-12.8 0.2-19.5-1-5.2-0.9-12.2-2.6-15.5-3.8-3.3-1.2-8.7-3.8-12-5.7-3.3-2-8.1-5.6-10.6-8.1-2.5-2.5-6.2-7-8.1-10-2-3-4.5-7.8-5.6-10.5-1-2.8-2.2-6.7-3.2-12.5l-11.8 11.7c-6.5 6.5-15.8 14.9-20.7 18.6-5 3.8-14 9.2-20 12.2-6.1 2.9-13.9 6.1-17.5 7-3.6 0.9-9.4 1.9-13 2.2-4.2 0.4-10.3-0.1-17-1.2-5.8-1-13.4-2.8-17-4-3.6-1.2-9.7-3.8-13.5-5.8-3.9-1.9-10.2-5.8-14-8.5-3.9-2.7-10.4-8.3-14.6-12.3-4.2-4.1-9.8-10.1-12.4-13.4-2.7-3.3-7.5-10.1-10.8-15-3.2-5-9-15.3-12.8-23-3.7-7.7-7.5-16-8.4-18.5-0.9-2.5-3.1-8.8-4.9-14-1.8-5.2-4.8-15.4-6.5-22.5-1.8-7.2-3.5-14.5-3.7-16.3-0.2-1.7-0.9-5.2-1.4-7.7-0.6-2.5-1.9-12.3-3-21.8-1.4-12.1-2-23.6-2-38.7 0-14.8 0.6-26.8 2-38.5 1-9.4 2.6-20.6 3.5-25 0.8-4.4 2.5-11.8 3.6-16.5 1.1-4.7 3.2-12.1 4.6-16.5 1.4-4.4 4.1-11.8 6-16.5 1.8-4.7 4.5-11 5.9-14 1.4-3 5-9.6 7.9-14.5 2.9-5 7.9-12.6 11.2-17 3.3-4.4 9.5-11.6 14-16 4.4-4.4 11.6-10.5 15.9-13.6 4.4-3.1 9.9-6.8 12.4-8.1 2.5-1.4 7.6-3.9 11.5-5.5 3.8-1.7 10.6-4 15-5.2 4.4-1.1 10.9-2.5 14.5-3.1 3.6-0.5 10.1-1 14.5-1 4.4 0 11.6 0.7 16 1.5 4.4 0.8 10 2.1 12.5 2.9 2.5 0.8 7.4 2.7 11 4.3 3.6 1.6 9 4.5 12 6.4 3 2 8.9 6.4 12.9 10 4.1 3.5 9.7 9.1 17.4 18.4l-0.7-18.5c-0.3-10.2-1.1-21.2-1.6-24.5-0.5-3.3-1.2-8-1.5-10.5-0.3-2.5-1.5-8.1-2.6-12.5-1.1-4.4-3.4-11.6-5.1-16-1.7-4.4-4.1-9.6-5.3-11.5-1.2-1.9-4.7-6.4-7.8-10-3.1-3.6-6.9-9-8.4-12-2.4-4.8-2.8-6.7-2.8-14.5 0-8.3 0.3-9.5 3.5-15.9 1.9-3.7 5.8-9.3 8.5-12.4 2.8-3 9-8.5 14-12.2 4.9-3.6 11.3-7.9 14-9.5 2.8-1.6 8.8-4.8 13.5-7.1 4.7-2.3 12.5-5.7 17.5-7.7 4.9-1.9 13.5-4.8 19-6.5 5.5-1.6 12.9-3.6 16.5-4.5 3.6-0.9 10.5-2.3 15.5-3.1 4.9-0.9 10.1-1.8 11.5-2 1.4-0.2 8.3-0.2 15.5-0.1zm-160.8 285.6c-2.1 2.4-4.9 6.9-6.3 9.9-1.5 3-3.3 7.3-4.1 9.5-0.8 2.2-2.2 7.8-3.3 12.5-1 4.7-2.6 15.5-3.6 24-1.3 11.7-1.5 19.7-1.1 33 0.4 9.6 1.3 22.9 2.1 29.5 0.9 6.6 2.2 15.6 3.1 20 0.9 4.4 2.5 11.6 3.6 16 1.1 4.4 3.5 11.8 5.5 16.5 1.9 4.7 4.6 10.4 5.9 12.7 1.4 2.4 4.2 6 6.3 8 2.1 2.1 5.6 4.3 7.8 4.9 2.6 0.8 5.5 0.8 8.9 0.2 2.8-0.5 6.5-1.9 8.4-3.1 1.9-1.2 4.8-3.8 6.5-5.8 1.7-2 4.3-6.2 5.9-9.3 1.5-3.1 3.6-9.3 4.7-13.9 1-4.5 2.1-11.4 2.4-15.2 0.3-3.9 0.8-16.7 1.1-28.5 0.4-11.8 0.2-35-0.4-51.5-1-26.2-1.4-31.3-3.6-40-1.4-5.5-4-13.2-5.9-17-1.8-3.9-5.6-9.3-8.2-12.1-3.4-3.5-6.7-5.7-10.6-7.2-3.2-1.2-7-2.2-8.5-2.2-1.6 0-5 1.1-7.8 2.3-2.8 1.3-6.7 4.3-8.8 6.8zm-1580.7-201c5.8-0.1 13.9 0.5 18 1.3 4.1 0.8 10.4 2.7 14 4.2 3.6 1.5 8.3 3.9 10.5 5.2 2.2 1.4 6.4 4.5 9.4 7.1 3 2.5 7.3 7.1 9.6 10.1 2.3 3 5.5 8 7 11 1.5 3 3.6 8.2 4.5 11.5 1 3.6 1.8 10 1.9 16 0.1 7.5-0.3 11.4-1.7 15.5-1 3-3.5 8-5.4 11-1.9 3-5.5 7.3-7.9 9.6-2.4 2.2-7.3 5.6-10.9 7.6-3.6 2-9.2 4.6-12.5 5.7-3.3 1.2-9.6 2.8-14 3.6-4.4 0.8-11.8 1.7-16.5 2-4.7 0.3-11.2 1.3-14.5 2.1-3.3 0.8-9.7 2.9-22.5 7.9l9.3 4.5c5 2.5 11.9 6.3 15.2 8.4 3.3 2.1 8.7 6 12 8.5 3.3 2.5 10.3 8.9 15.5 14.1 5.2 5.2 12.2 13.1 15.5 17.5 3.3 4.4 7.5 10.2 9.3 13 1.9 2.7 4.6 7 6 9.5 1.4 2.5 4.1 7.4 6 11 1.9 3.6 5.1 10.8 7.3 16 2.1 5.2 5.1 14.2 6.8 20 1.6 5.8 3.7 15.9 4.7 22.5 1.4 9.5 1.6 15.4 1.1 28.5-0.4 9.1-1.3 22.1-2.1 29-0.8 6.9-2.2 16.3-3 21-0.8 4.7-2.2 11.6-3.1 15.5-0.9 3.8-2.7 10.8-4.2 15.5-1.4 4.7-4.3 13.1-6.4 18.7-2.1 5.7-6.4 15.2-9.4 21.3-3 6-7.8 14.7-10.7 19.2-2.8 4.6-7 10.8-9.2 13.8-2.3 3-4.3 5.7-4.6 6-0.3 0.3-2.3 2.7-4.5 5.5-2.2 2.7-8 9.2-13 14.4-4.9 5.1-12.4 12.1-16.5 15.6-4.1 3.4-11.6 9.1-16.5 12.7-5 3.5-14 9.4-20 13-6.1 3.7-17.3 9.7-25 13.5-7.7 3.8-17.4 8-21.5 9.4-4.1 1.4-9.5 3.2-12 4-2.5 0.8-4.7 1.4-5 1.4-0.3 0.1-3.2 1.1-6.5 2.4-3.3 1.2-8.7 3.6-12 5.3-3.3 1.6-7.5 4.4-9.3 6.1-1.9 1.8-4.1 4.5-4.9 6.2-0.9 1.6-2 4.3-2.4 6-0.5 1.8-0.4 5.1 0.3 8 0.6 2.7 1 5.1 0.9 5.2 0 0.2 0.9 1.7 2.2 3.5 1.2 1.8 3.5 4 5.2 5 1.8 1.1 5 1.8 8 1.8 2.8 0 7.5-0.7 10.5-1.6 3-0.9 9.5-3.5 14.5-5.9 4.9-2.4 14.6-8.1 21.5-12.7 6.9-4.6 15.6-10.8 19.5-13.8 3.8-3 11.9-9.5 18-14.4 6-4.9 14.2-11.7 18-15 3.9-3.4 9.5-8.1 12.5-10.6 2.9-2.5 8.1-5.9 11.4-7.7 3.4-1.7 7.4-3.4 9.1-3.8 1.6-0.3 6-0.6 9.8-0.5 4.8 0 8.1 0.6 11.5 2.2 2.6 1.2 6.7 3.8 9.2 5.8 2.5 1.9 5.8 5 7.5 6.9 1.6 1.8 4.7 5.9 6.8 9 2.1 3.1 5.8 9.6 8.1 14.6 2.4 4.9 5.7 13.5 7.4 19 1.8 5.5 4 14 5.1 19 1.1 4.9 2.7 16 3.7 24.5 1.1 10.7 1.5 18.9 1.1 26.5-0.4 6-1.3 15.7-2.1 21.5-0.8 5.8-2.2 13.6-3 17.5-0.8 3.8-2.9 11.3-4.7 16.5-1.7 5.2-4.7 12.6-6.7 16.5-1.9 3.8-5.3 9.7-7.6 13-2.2 3.3-6.6 8.5-9.7 11.5-3.1 3-8.3 7.1-11.5 9-3.3 1.9-8.4 4.3-11.4 5.3-3 1-9.3 2.3-14 2.9-7.1 0.9-9.8 0.8-16.5-0.5-4.4-0.9-10.9-3.1-14.5-4.9-3.6-1.8-9-5.8-12.1-8.8-3.5-3.5-6.7-7.9-8.6-12-1.6-3.6-3.6-9.2-4.3-12.5-0.7-3.7-1-9.8-0.7-16 0.2-5.5 1.2-12 2.1-14.5 0.9-2.5 2.8-6.3 4.3-8.4 1.6-2.2 8.3-9.8 15.1-17 9.1-9.7 13.1-14.9 15.7-20.1 2.1-4.2 3.8-9.4 4.3-13 0.4-3.3 0.6-7.5 0.5-9.3-0.2-1.7-0.7-3.1-1.2-3-0.5 0.2-5.4 6.1-10.8 13.3-5.4 7.1-15.9 19.2-23.3 26.9-7.4 7.6-16.9 16.9-21.1 20.5-4.2 3.6-8.4 7.3-9.5 8.1-1 0.8-4.8 3.8-8.4 6.6-3.6 2.8-10.2 7.6-14.7 10.8-4.6 3.1-8.5 5.6-8.8 5.6-0.3 0-2.9 1.6-5.7 3.5-2.9 2-11.2 6.4-18.3 10-7.2 3.5-18.4 8.2-25 10.3-6.6 2.2-16.4 4.7-21.7 5.6-5.4 0.9-12.4 1.6-15.5 1.6-3.2 0-9.4-0.7-13.8-1.5-4.4-0.8-10-2.2-12.5-3-2.5-0.9-7.2-3-10.5-4.7-3.3-1.7-8.5-4.7-11.5-6.8-3-2.1-8.4-6.4-11.9-9.6-3.5-3.3-9.2-9.5-12.6-13.9-3.4-4.4-7.8-10.7-9.8-14-1.9-3.3-5-9.2-6.7-13-1.7-3.9-4.3-10.4-5.6-14.5-1.4-4.1-3.4-12.2-4.5-18-1-5.8-1.9-14.8-1.9-20 0-5.2 0.7-13.3 1.5-18 0.9-4.7 2.6-11.4 3.8-15 1.2-3.6 4-10.1 6.2-14.5 2.2-4.4 6.8-11.6 10.1-16 3.4-4.4 9-10.7 12.5-14 3.6-3.3 8.5-7.6 10.9-9.6 2.5-2 8.5-6.3 13.5-9.6 4.9-3.3 11.9-7.7 15.5-9.7 3.6-2 12.3-6.5 19.5-10 7.1-3.5 17.5-8.2 23-10.5 5.5-2.2 14.2-6.2 19.3-8.8 5.1-2.7 9.2-5.1 9.2-5.6 0-0.4-1.2-0.7-2.7-0.7-1.6 0-6.6-0.7-11.3-1.6-4.7-0.9-12.3-3-17-4.6-4.7-1.6-13.7-5.7-20-9-6.3-3.4-15.3-8.7-20-11.9-4.7-3.2-11.4-8.4-15-11.6-3.6-3.2-9-8.5-12.1-11.8-3-3.3-7.6-8.7-10-12-2.5-3.3-6.1-8.5-8.1-11.5-2-3-5.8-10-8.5-15.5-2.8-5.5-6.3-13.4-7.8-17.5-1.5-4.1-2.9-8-3-8.5 0-0.6-0.8-3.3-1.7-6-0.8-2.8-2.3-8.4-3.2-12.5-0.8-4.1-2.3-12.9-3.2-19.5-1.2-9.1-1.5-16.3-1.1-29.5 0.3-9.6 1.3-21.6 2.1-26.5 0.8-5 2.2-11.9 3-15.5 0.8-3.6 2.9-10.6 4.5-15.5 1.6-5 4.4-12.4 6.1-16.5 1.8-4.1 4.9-10.4 6.8-14 1.9-3.6 5-9 7-12 1.9-3 5.3-8 7.5-11 2.3-3 6.5-8.3 9.4-11.8 2.9-3.5 9.4-9.8 14.5-14.1 5.1-4.3 12.7-10.1 16.8-12.9 4.1-2.8 12.4-7.5 18.5-10.5 6-3 14.4-6.7 18.5-8.1 4.1-1.4 10.9-3.4 15-4.5 4.1-1 11.3-2.6 16-3.5 4.7-0.9 14.8-2 36.5-3.1l0.6-6c0.3-3.3 0.9-8.5 1.3-11.5 0.4-3 1.6-8.7 2.6-12.5 0.9-3.9 2.5-9 3.3-11.5 0.9-2.5 2.5-7 3.7-10 1.1-3 3.9-8.9 6.1-13 2.3-4.1 6-10 8.4-13 2.3-3 7.1-8.2 10.6-11.6 3.5-3.3 9.1-7.9 12.4-10.1 3.3-2.3 9.8-5.9 14.5-8.2 4.7-2.3 11.6-5.1 15.5-6.2 3.8-1.2 10.1-2.7 14-3.4 3.8-0.7 11.7-1.3 17.5-1.4zm-128.5 210.5c-1.7 2.1-3.8 5-4.6 6.4-0.9 1.4-3 6.1-4.8 10.5-1.7 4.4-4 11.8-5.1 16.5-1 4.7-2.4 13-3.2 18.5-0.7 5.5-1.3 17-1.3 25.5 0.1 8.5 0.6 20.2 1.3 26 0.8 5.8 2.3 15.2 3.4 21 1.1 5.8 3.4 14.5 5 19.5 1.7 4.9 4.4 11.7 6.1 15 1.6 3.3 4.8 8.4 7.1 11.4 2.3 2.9 5.4 6.3 7.1 7.6 1.6 1.2 4.8 3 7 3.9 2.2 0.9 6 1.6 8.5 1.6 3.2 0 5.8-0.8 9-2.8 2.5-1.6 5.8-4.6 7.4-6.8 1.7-2.1 4.1-6.4 5.4-9.4 1.3-3 3.3-8.2 4.3-11.5 1-3.3 2.8-11.6 4-18.5 1.8-10.4 2.1-16.6 2.2-36.5 0-19.5-0.4-26.6-2.2-38-1.1-7.7-3.2-18.3-4.5-23.5-1.3-5.2-3.7-13.1-5.4-17.5-1.7-4.4-4.9-10.7-7-14-2.2-3.3-5.5-7.3-7.3-8.9-1.9-1.6-4.9-3.5-6.6-4.3-1.8-0.7-5.4-1.3-8-1.3-3.4 0-6.3 0.8-9.8 2.9-2.7 1.5-6.4 4.6-8 6.7zm-692-126.4c7.1 0.4 17.3 1.5 22.5 2.4 5.2 0.9 13.1 2.5 17.5 3.5 4.4 1.1 11.4 3.1 15.5 4.5 4.1 1.4 12.1 4.8 17.8 7.5 5.6 2.7 13.5 7.2 17.5 9.9 3.9 2.8 10.5 8 14.5 11.8 4 3.7 9.7 9.8 12.6 13.7 2.8 3.8 6.2 8.6 7.3 10.5 1.2 1.9 4.2 7.5 6.7 12.5 2.4 4.9 5.6 12.6 7.1 17 1.4 4.4 3.2 10.9 4 14.5 0.7 3.6 1.6 9.6 2 13.5 0.4 4.6 0.1 10.3-0.9 16.5-0.8 5.2-2.8 12.6-4.3 16.5-1.6 3.8-4.9 10.1-7.5 14-2.5 3.8-8.5 10.7-13.2 15.2-4.7 4.6-12.3 10.7-16.8 13.7-4.6 2.9-12.4 7.4-17.3 9.9-5 2.5-11.5 5.5-14.5 6.7-3 1.2-6.6 2.6-8 3.2-1.4 0.6-6.8 2.3-12 3.9-5.2 1.7-13.1 3.9-17.5 4.9-4.4 1.1-12.7 2.8-18.5 3.9-5.8 1-15.5 2.5-21.5 3.3-6.1 0.7-18.9 1.3-28.5 1.2-12.6 0-19.3-0.5-24-1.7-3.6-0.9-6.6-1.5-6.7-1.4-0.1 0.1 0.2 2.4 0.7 5.2 0.4 2.7 1.6 10.6 2.5 17.5 1 6.9 2.8 18.6 4.2 26 1.3 7.4 3.5 18 4.9 23.5 1.4 5.5 3.4 12.7 4.5 16 1.1 3.3 4 10 6.4 15 2.4 4.9 6.3 11.2 8.7 13.9 2.3 2.7 6.1 5.9 8.3 7.1 2.2 1.3 5.8 2.5 8 2.8 2.2 0.4 5.8 0.2 8-0.3 2.2-0.6 5-2 6.3-3.2 1.3-1.3 3.4-4.6 4.6-7.3 1.3-2.8 3-8.8 3.9-13.5 0.9-4.7 1.8-11.9 2.2-16 0.3-4.1 1.3-13.8 2.1-21.5 0.8-7.7 2.3-16.5 3.3-19.5 1.1-3 3.5-8.2 5.4-11.5 2-3.3 5.7-8.1 8.4-10.6 2.6-2.6 7.4-6.3 10.6-8.3 3.1-2 9-4.7 13-6.1 3.9-1.3 10.6-2.9 14.7-3.5 4.4-0.7 11.5-0.8 17-0.4 5.2 0.3 12.9 1.6 17 2.8 4.1 1.2 10.6 3.9 14.5 6.1 3.8 2.1 9.2 5.9 11.9 8.4 2.7 2.5 6.3 6.6 8 9.1 1.7 2.5 3.7 5.6 4.5 7 0.7 1.4 2.4 5.4 3.6 9 1.3 3.6 2.9 10.8 3.5 16 1.1 8.2 1 11.1-0.5 21-0.9 6.3-2.8 14.6-4.2 18.5-1.4 3.8-4.2 10.4-6.3 14.5-2 4.1-6.4 11.3-9.7 16-3.3 4.7-9.6 12.1-14 16.5-4.4 4.4-12.2 11.2-17.4 15.1-5.2 3.9-12.1 8.6-15.4 10.6-3.3 2-8.7 4.9-12 6.6-3.3 1.6-10.3 4.6-15.5 6.7-5.2 2-13.6 4.8-18.5 6.1-5 1.3-13.7 3.2-19.5 4.1-7.2 1.2-15.9 1.7-27.5 1.7-9.4 0-21.1-0.6-26-1.3-5-0.6-11-1.4-13.5-1.6-2.5-0.3-8.1-1.2-12.5-2-4.4-0.9-12.3-2.7-17.5-4.1-5.2-1.4-12.4-3.7-16-5-3.6-1.4-8.1-3.3-10-4.1-1.9-0.8-6.4-2.9-10-4.7-3.5-1.7-10.1-5.6-14.6-8.6-4.5-3-10.2-7.1-12.5-9-2.4-1.9-7.3-6.4-10.8-10-3.4-3.6-8.9-9.9-12-14-3.2-4.1-7.4-10.2-9.3-13.5-2-3.3-5.7-10.3-8.1-15.5-2.4-5.2-5.8-13.8-7.5-19-1.6-5.2-3.7-12.2-4.6-15.5-0.8-3.3-2.3-9.6-3.1-14-0.9-4.4-2.5-14.8-3.6-23-1.5-11-2.2-22.5-2.6-43-0.4-26.5-0.3-29 2.2-45.5 1.4-9.6 3.2-20.2 3.9-23.5 0.8-3.3 2.3-9.5 3.5-13.8 1.2-4.2 4-12.8 6.2-19 2.3-6.1 6.4-15.7 9.2-21.2 2.7-5.5 7.2-13.6 9.9-18 2.8-4.4 7.3-10.9 10.1-14.5 2.8-3.6 6.9-8.5 9.1-10.9 2.3-2.5 7.2-7.4 10.9-11 3.8-3.6 10.3-9.2 14.5-12.3 4.3-3.2 11.7-8 16.7-10.8 4.9-2.7 13-6.7 18-8.8 4.9-2.2 14.2-5.4 20.5-7.2 6.3-1.8 12.4-3.4 13.5-3.5 1.1-0.2 5.6-1 10-1.9 4.4-0.9 15-2 23.5-2.4 8.5-0.4 21.3-0.4 28.5 0zm-53.3 82.8c-2.4 3-5.8 8.2-7.4 11.5-1.7 3.3-3.9 8.2-5 11-1.1 2.7-2.2 6.1-2.4 7.5-0.3 1.4-0.9 4.1-1.4 6-0.6 1.9-1 8.6-1 14.7 0 9.3 0.4 12.3 2.2 17 1.3 3.3 4 7.5 6.3 9.9 2.4 2.4 6.3 4.9 9.8 6.2 3.5 1.4 7.9 2.2 11.7 2.2 3.3 0 9.3-0.7 13.3-1.5 3.9-0.9 9.2-2.3 11.7-3.1 2.5-0.9 6.8-3.1 9.5-4.9 2.8-1.9 6-4.4 7.2-5.7 1.1-1.3 3-4.1 4.2-6.3 1.1-2.2 2.7-6.7 3.6-10 0.8-3.3 1.5-7.6 1.5-9.5 0-1.9-0.9-7.1-2.1-11.5-1.1-4.4-3.3-10.7-4.8-14-1.5-3.3-4.6-8.5-6.8-11.5-2.3-3-5.9-6.9-8-8.5-2.1-1.7-4.9-3.8-6.3-4.6-1.4-0.9-4.1-2.1-6-2.8-1.9-0.7-6.1-1.6-9.3-2-5.2-0.7-6.5-0.5-11 1.8-3.2 1.6-6.7 4.6-9.5 8.1zm3754.8-82.4c15.7 0.2 24.5 0.8 29 1.8 3.6 0.9 8.1 1.8 10 2.2 1.9 0.3 8.7 2.3 15 4.4 6.3 2 16.2 6.1 22 9 5.8 2.9 13.4 7.1 17 9.5 3.6 2.3 9.9 6.9 14 10.3 4.1 3.3 11.3 10 16 14.9 4.7 4.8 10.9 11.7 13.6 15.3 2.8 3.6 7.4 10.1 10.3 14.5 2.9 4.4 8 13.6 11.3 20.5 3.4 6.9 7.8 17.1 10 22.7 2.1 5.7 4.7 13.8 5.9 18 1.2 4.3 2.8 10.7 3.5 14.3 0.8 3.6 2.5 11.9 3.7 18.5 1.9 10.5 2.1 15.7 2.2 41.5 0 26.2-0.3 31-2.2 42.5-1.3 7.1-3.6 18.2-5.2 24.5-1.6 6.3-4.9 17.1-7.4 24-2.5 6.9-6.9 17.2-9.8 23-2.8 5.8-7.3 13.9-9.8 18-2.6 4.1-7.4 11.1-10.7 15.5-3.4 4.4-9.9 11.9-14.5 16.6-4.6 4.8-11.6 11.1-15.4 14.1-3.9 3-9.7 7.3-13 9.5-3.3 2.2-10.5 6.3-16 9-5.5 2.8-14.1 6.4-19 8.1-5 1.7-11.7 3.8-15 4.6-3.3 0.8-7.8 1.7-10 2-2.2 0.4-6.7 1.2-10 1.8-3.3 0.6-14.3 1.2-24.5 1.2-12.2 0-22.3-0.6-29.5-1.7-6.1-0.9-14.2-2.3-18-3.2-3.9-0.9-10.6-2.7-15-4.1-4.4-1.4-12.1-4.3-17-6.4-5-2.1-12.8-6-17.5-8.7-4.7-2.6-12.9-8.1-18.3-12.1-5.3-3.9-13.8-11.4-18.8-16.5-5-5-12.1-13.3-15.8-18.2-3.8-5-9.3-13.3-12.4-18.5-3-5.2-7.4-13.6-9.7-18.5-2.3-5-6.2-15.1-8.7-22.5-2.5-7.4-5.5-18.2-6.8-24-1.3-5.8-3.2-15.5-4.2-21.5-1.4-8.9-1.8-16.6-1.7-40.5 0-23.7 0.3-31.4 1.7-39 1-5.2 2-11.1 2.3-13 0.3-1.9 1.9-8.7 3.5-15 1.7-6.3 4.2-14.7 5.5-18.5 1.4-3.9 3-8.4 3.5-10 0.5-1.7 3.5-8.4 6.7-15 3.2-6.6 8.3-15.8 11.2-20.5 3-4.7 8.1-12.1 11.4-16.5 3.4-4.4 10.4-12.3 15.6-17.6 5.2-5.3 13.1-12.3 17.5-15.6 4.4-3.3 11.1-7.9 15-10.3 3.8-2.4 10.6-6 15-8 4.4-2 9.3-4.2 11-4.9 1.6-0.7 5.5-2.1 8.5-3.1 3-1 8.2-2.5 11.5-3.4 3.3-0.8 9.7-2.2 14.2-3 4.6-0.7 10-1.6 12-1.9 2.1-0.3 13.9-0.3 26.3-0.1zm-22.1 96c-2 2.2-4.8 5.9-6.2 8.4-1.4 2.5-3.7 7.4-5.1 11-1.3 3.6-3.2 9.6-4.1 13.5-0.9 3.8-2.5 11.9-3.5 18-1 6-2.4 20.2-3.1 31.5-0.9 16-0.9 25.2 0 42 0.7 11.8 2.1 27.6 3.2 35 1 7.4 2.5 16.9 3.3 21 0.8 4.1 2.4 10.9 3.5 15 1.1 4.1 3.3 11.3 4.9 16 1.6 4.7 4.6 12 6.8 16.3 2.1 4.3 5.9 9.9 8.4 12.6 2.5 2.6 5.8 5.4 7.5 6.3 1.6 0.8 4.2 1.8 5.7 2.2 1.6 0.3 4.5 0.3 6.5-0.1 2.6-0.4 5.2-2 8-5 2.4-2.4 5.4-6.7 6.7-9.6 1.4-2.8 3.3-7.9 4.4-11.2 1.1-3.3 2.9-10.7 4.1-16.5 1.1-5.8 2.8-17.5 3.6-26 0.9-9 1.5-25.3 1.5-39 0-12.9-0.7-31.4-1.5-41-0.8-9.6-2.2-22-3.1-27.5-0.8-5.5-2.4-14.3-3.4-19.5-1.1-5.2-2.6-12.2-3.5-15.5-0.8-3.3-2.5-8.7-3.6-12-1.1-3.3-3.8-9.6-5.9-14-2.2-4.4-5.5-9.7-7.5-11.8-1.9-2-5.3-4.6-7.5-5.7-2.2-1.1-5-2-6.3-2-1.2 0-4 0.9-6.2 1.9-2.2 1-5.6 3.6-7.6 5.7zm-974.7-248.5c4.9-0.1 12.1 0.6 16 1.5 4 0.9 9.8 2.5 12.8 3.5 3 1.1 8 3.4 11 5.1 3 1.7 7.3 4.4 9.5 6.1 2.2 1.7 5.7 4.7 7.8 6.6 2.2 2 5.8 6.1 8.2 9.1 2.3 3 5.6 8 7.2 11 1.7 3 4 8.6 5.2 12.5 1.5 5 2.1 9.6 2.1 16 0 6.4-0.6 11-2.1 16-1.2 3.8-3.8 9.7-5.8 13-1.9 3.3-6.3 8.9-9.6 12.3-3.3 3.5-8.3 7.9-11 9.7-2.8 1.8-7.3 4.4-10 5.8-2.8 1.4-7.7 3.5-11 4.6-3.3 1.1-10.1 2.8-15 3.7-6.5 1.2-11.7 1.5-19 1-5.5-0.3-12.9-1.3-16.5-2.1-3.6-0.9-9.4-2.8-13-4.2-3.6-1.5-9.2-4.2-12.5-6.2-3.3-1.9-9.4-6.9-13.6-11.1-4.7-4.6-9.1-10.2-11.4-14.5-2.2-3.9-4.7-10.2-5.7-14-1-3.9-1.8-10.2-1.8-14 0-4 0.9-10.2 2.1-14.5 1.1-4.1 3.6-10.4 5.5-14 1.8-3.6 5.5-9.2 8.1-12.4 2.7-3.3 7.9-8.6 11.8-11.9 3.8-3.2 11-7.8 16-10.2 4.9-2.4 10.1-4.7 11.5-5 1.4-0.3 5.2-1.2 8.5-1.9 3.3-0.8 9.9-1.5 14.7-1.5zm-931.2 70.3c11.9 0.3 18.9 0.8 22 1.8 2.5 0.9 5.8 2.2 7.5 3 1.6 0.9 4.5 3.3 6.4 5.4 1.9 2.2 4.3 5.9 5.4 8.4 1.1 2.5 2.8 8.1 3.8 12.5 1 4.4 2.1 14.1 2.4 21.5 0.3 7.4 0.8 16.8 1.5 28l20.7 0.2c18.9 0.3 21.2 0.5 24.8 2.4 2.2 1.1 5.1 3.6 6.4 5.5 2.3 3.3 2.3 3.8 1.9 21.4-0.4 14.6-0.9 19.4-2.7 25.5-1.3 4.6-3.4 9-5.4 11.4-1.8 2.1-4.8 4.7-6.7 5.6-1.9 1-6.4 2.2-10 2.9-3.6 0.6-11.8 1.1-30 1.1v113.7c0 63.6 0.4 115.6 0.9 117.8 0.5 2.2 1.2 5.8 1.6 8 0.3 2.2 1.3 6.5 2.2 9.5 0.9 3 2.5 8.2 3.6 11.5 1.1 3.3 4.3 11.2 7.1 17.5 2.9 6.3 6.1 13.5 7.2 16 1.4 3.3 1.9 6.7 1.9 13-0.1 7-0.5 9.4-2.7 14-1.7 3.5-5 7.7-9 11.5-3.6 3.3-9.6 7.7-13.4 9.7-3.8 2-10.1 4.8-13.9 6.2-3.9 1.3-10.6 3.3-15 4.4-4.4 1.1-12.3 2.6-17.5 3.3-5.3 0.8-17 1.4-26.5 1.3-10.5 0-21-0.7-27.5-1.7-5.8-0.9-14.6-2.8-19.5-4.2-5-1.4-13.3-4.6-18.5-7.2-7.3-3.5-11-6.1-15.8-11-3.4-3.4-7.2-8.4-8.4-11.1-1.9-3.9-2.3-6.3-2.2-13.7 0.1-6.5 0.7-10.4 2.1-14 1.1-2.8 4.3-10 7.1-16 2.7-6.1 6.1-14.4 7.5-18.5 1.4-4.1 3.2-10 4-13 0.8-3 2.2-9.6 3.1-14.5 1.3-7.6 1.5-23.8 1.8-105.5 0.3-89.9 0.2-97.1-1.5-105-1-4.7-2.3-9.9-2.9-11.5-0.6-1.7-2.2-4-3.5-5.3-1.2-1.2-4.2-2.6-6.6-3.1-2.3-0.5-7.6-1.2-11.7-1.6-4.1-0.4-10.5-1.3-14.3-2.1-3.7-0.8-8.4-2.3-10.5-3.3-2-1-4.7-3-5.8-4.3-1.2-1.2-3.2-4.3-4.4-6.8-1.4-2.8-2.8-8.8-3.8-16-1.3-9.6-1.4-12.8-0.4-19.5 0.7-4.4 2.2-10 3.5-12.4 1.2-2.4 3.9-5.9 5.9-7.7 2.1-1.9 5.7-3.9 8-4.5 2.4-0.6 6.8-1.9 9.8-2.7 3-0.9 8-3.3 11-5.2 3-2 7.7-5.9 10.5-8.7 2.7-2.8 7.9-8.8 11.5-13.3 3.6-4.5 9.8-12.2 13.7-17.1 4.6-5.6 10.4-11.2 15.5-15.1 4.6-3.3 11.2-7.4 14.8-9.1 3.6-1.6 8.5-3.6 11-4.4 2.5-0.8 9-2.3 14.5-3.3 8.1-1.6 13.3-1.9 27.5-1.6zm-297 81.2c1.4 0.2 9.5 0.6 18 0.9 8.5 0.3 20.4 1.4 26.5 2.4 6 1.1 14.4 2.9 18.5 4 4.1 1.1 10.2 2.9 13.5 4.2 3.3 1.2 8 3 10.5 4.1 2.5 1.1 8.1 4.2 12.5 6.8 4.4 2.7 11.1 7.7 14.9 11.2 3.8 3.4 8.8 8.8 11.1 11.8 2.4 3 6.1 8.9 8.3 13 2.3 4.1 5.2 10.6 6.6 14.5 1.4 3.8 3.5 11.3 4.6 16.5 1.5 6.7 2.2 14.9 2.6 28 0.4 11.4 0.2 22.1-0.5 28-0.8 6.6-2 11.3-4 15.5-1.6 3.3-5.2 8.4-8 11.2-3.4 3.5-7.6 6.4-12.4 8.7-3.9 1.8-10.9 4.1-15.5 5-4.5 0.9-11 1.6-14.5 1.6-3.4 0-11.2-0.8-17.2-1.9-6.1-1.1-14.6-3.1-19-4.6-4.4-1.5-12.5-4.8-18-7.4-5.5-2.6-14.1-7.3-19-10.5-5-3.2-12.2-9.1-16.1-13-4.4-4.3-7.5-8.3-7.9-10.1-0.4-1.8-0.2-3.8 0.4-5 0.7-1.1 4.5-5.8 8.6-10.5 4.1-4.7 8.6-10.9 10-13.8 1.6-3.3 2.5-7 2.5-10 0-3.3-0.5-5.4-2-7-1.1-1.2-3.7-2.7-5.8-3.3-2.8-0.9-5.2-0.9-9.7 0-3.3 0.7-7.4 1.8-9 2.7-1.7 0.8-7.1 4.6-12 8.5-5 3.9-10.6 8.5-12.5 10.2-2 1.8-4.6 4.5-5.8 6.2-1.2 1.6-2.6 5-3.1 7.5-0.8 3.3-0.7 5.8 0.3 9.5 0.8 2.7 2.2 6.8 3.1 9 1 2.2 3.4 6.4 5.4 9.4 2 2.9 6.3 7.4 9.6 9.8 3.3 2.5 11.4 7.1 18 10.3 6.6 3.2 16.3 7.4 21.5 9.4 5.2 2.1 11.1 4.4 13 5.3 1.9 0.8 4.2 1.7 5 1.8 0.8 0.2 8.5 3.1 17 6.5 8.5 3.3 20.9 8.8 27.5 12.2 6.6 3.3 14.7 7.9 18 10.1 3.3 2.3 9.1 6.7 13 9.8 3.8 3.1 9.5 8.5 12.6 12 3.1 3.5 7.3 8.9 9.4 11.9 2.2 3 5.8 9.3 8.1 14 2.3 4.7 5.1 11.4 6.2 15 1.1 3.6 2.7 10 3.6 14.2 0.9 4.3 1.6 12 1.6 17 0 5.3-0.9 13.1-2 18.3-1 4.9-3.1 11.9-4.5 15.5-1.4 3.6-4.3 9.4-6.4 13-2.1 3.6-6.7 10.1-10.2 14.4-3.5 4.4-10.2 11.3-14.9 15.4-4.7 4.1-12.1 9.8-16.5 12.7-4.4 2.9-10.7 6.7-14 8.5-3.3 1.7-10.1 4.9-15 7-5 2.1-12.6 5-17 6.4-4.4 1.4-12.1 3.4-17 4.5-5 1.1-12.8 2.6-17.5 3.3-5.4 0.8-16.9 1.3-31.5 1.2-13.5-0.1-30-0.8-40-1.8-9.4-1-19-2.1-21.5-2.6-2.5-0.5-6.5-1.1-9-1.5-2.5-0.4-8.3-1.6-13-2.7-4.7-1.1-14.5-4-21.8-6.4-7.2-2.4-16.9-6.2-21.5-8.3-4.5-2.2-11.7-6.2-16-9-4.2-2.8-11-8.4-15-12.4-4.1-3.9-8.6-9.2-10.2-11.7-1.6-2.5-3.9-6.5-5.1-9-1.3-2.5-3.2-7.4-4.4-11-1.1-3.6-2.6-11-3.2-16.5-0.9-7.6-0.9-13.5 0-24.5 0.7-9.7 1.9-16.8 3.4-21.5 1.3-3.9 3.6-9.1 5.3-11.5 1.6-2.5 5-6.5 7.5-9 2.7-2.7 7.9-6.2 13-8.7 5.3-2.7 12.1-5 18-6.3 6.1-1.2 13.3-2 20-2 6 0 15.2 0.9 21.5 2 6 1.1 14.8 3.1 19.5 4.6 4.7 1.4 11.9 4.2 16 6.2 4.1 1.9 10.6 5.5 14.5 8 3.8 2.5 9.2 6.6 11.8 9.1 2.7 2.5 6.3 6.8 8.1 9.6 1.8 2.7 4 7.2 5 10 0.9 2.7 1.6 7.4 1.6 10.2 0 2.9-0.6 6.8-1.4 8.5-0.7 1.8-2.2 5.3-3.2 7.8-1.1 2.4-2.9 5.7-4.2 7.2-1.4 1.8-1.7 2.8-1 2.9 0.7 0.1 2.6 0 4.3-0.1 1.6-0.1 5-1.3 7.5-2.8 2.5-1.4 8.1-6.2 12.5-10.7 4.4-4.4 9.6-10.5 11.7-13.5 2-3 5-8.2 6.6-11.5 1.7-3.3 3.6-8.9 4.3-12.5 1-5.1 1-7.5 0-11.5-0.7-2.8-2.3-6.5-3.7-8.3-1.3-1.7-4.8-4.7-7.7-6.5-2.8-1.8-7.7-4.2-10.7-5.4-3-1.2-8.2-3-11.5-3.9-3.3-1-6.5-1.9-7-2-0.6-0.1-7.3-1.3-15-2.7-7.7-1.4-19.2-3.3-25.5-4.2-6.3-0.9-16.5-2.6-22.5-3.7-6.1-1.1-14.3-3.1-18.3-4.4-3.9-1.3-10.2-3.9-14-5.8-3.7-1.8-8.7-4.7-11.2-6.4-2.5-1.6-8.3-6.5-12.9-10.8-4.6-4.4-10.7-11.3-13.6-15.4-2.9-4.1-6.8-10.4-8.8-14-1.9-3.6-4.7-9.9-6.1-14-1.4-4.1-3.2-11.1-4.1-15.5-0.8-4.4-1.5-10.7-1.5-14 0-3.3 0.7-11 1.5-17 0.9-6.1 2-12.4 2.5-14 0.6-1.7 1.2-4.1 1.5-5.5 0.3-1.4 1.4-5.2 2.5-8.5 1.1-3.3 4.3-10.7 7.2-16.5 2.9-5.8 7.9-13.9 11-18 3.1-4.1 9.1-11 13.5-15.3 4.3-4.2 11.4-10.3 15.8-13.5 4.4-3.1 12.5-8 18-10.9 5.5-2.8 12.9-6.2 16.5-7.6 3.6-1.4 9.3-3.5 12.7-4.6 3.5-1.2 11.1-3.2 17-4.5 6-1.4 15.5-3.2 21.3-4.1 5.8-0.9 18.4-1.9 28-2.4 9.6-0.4 18.6-0.6 20-0.5zm1545.5 0.6c9.3 0.4 21.3 1.4 26.5 2.2 5.2 0.9 12.6 2.3 16.5 3.2 3.8 0.9 11 2.9 16 4.6 4.9 1.7 12.4 4.7 16.5 6.8 4.1 2.1 10 5.5 13.1 7.7 3.1 2.1 8 5.8 10.8 8.3 2.9 2.5 7.7 7.6 10.6 11.5 2.9 3.8 6.9 9.9 8.8 13.5 2 3.6 4.8 9.6 6.2 13.5 1.5 3.8 3.6 11 4.6 16 1.1 4.9 2.4 14.8 2.9 22 0.6 7.8 0.6 18.8 0 27.5-0.6 10.5-1.4 16-3 20-1.1 3-3.3 7.3-4.8 9.4-1.5 2.1-4.7 5.7-7.2 7.8-2.5 2.2-6.8 5-9.5 6.3-2.8 1.3-7.7 3-11 3.9-3.3 0.9-10.3 1.9-15.5 2.3-6.6 0.4-12.4 0-19-1.1-5.2-0.9-12-2.3-15-3.2-3-0.9-7.1-2.2-9-2.9-1.9-0.7-7.3-2.9-12-4.9-4.7-2-13.2-6.6-19-10.2-5.8-3.6-12.9-8.7-15.9-11.3-3-2.5-6.7-6.4-8.3-8.6-1.7-2.3-2.8-5.2-2.8-7 0-2.3 2-5.4 8.5-13 4.7-5.5 9.5-12 10.7-14.5 1.3-2.7 2.2-6.6 2.2-9.8 0.1-4.7-0.3-5.7-2.7-7.8-1.5-1.3-4.4-2.7-6.5-3.1-2.3-0.4-6.1 0-10.2 1.1-3.7 0.9-8.9 3.3-11.9 5.4-3 2-5.9 4.2-6.5 4.7-0.6 0.6-3.1 2.6-5.6 4.4-2.5 1.9-6.2 5.1-8.3 7-2.1 2-5 5.7-6.3 8.3-1.3 2.7-2.4 6.5-2.4 8.5 0 2.1 0.7 6 1.7 8.8 0.9 2.7 3 7.5 4.6 10.5 1.6 3 4.8 7.4 7.1 9.8 2.2 2.4 7.8 6.6 12.3 9.3 4.6 2.7 14.5 7.5 22 10.8 7.6 3.2 18.7 7.7 24.8 10 6 2.3 12.6 4.8 14.5 5.6 1.9 0.7 6.2 2.4 9.5 3.8 3.3 1.4 7.3 3.1 9 3.7 1.6 0.6 3.1 1.1 3.2 1.1 0.2-0.1 5.1 2.3 11 5.3 6 2.9 15.1 8.2 20.3 11.7 5.2 3.5 12.8 9.5 16.9 13.4 4.1 3.8 9.7 9.9 12.5 13.5 2.9 3.6 6.5 8.7 8.1 11.5 1.6 2.7 3.9 7 5.1 9.5 1.1 2.5 3.3 7.9 4.8 12 1.5 4.1 3.4 10.6 4.2 14.5 0.7 3.8 1.4 12.2 1.4 18.5 0 6.6-0.7 14.7-1.6 19-0.8 4.1-2.9 10.9-4.5 15-1.7 4.1-4.7 10.2-6.7 13.5-1.9 3.3-5.5 8.5-7.8 11.5-2.3 3-7.8 8.9-12.1 13.1-4.3 4.2-10.5 9.6-13.8 12.1-3.3 2.5-9.6 6.7-14 9.3-4.4 2.6-10.7 6.1-14 7.8-3.3 1.6-10.5 4.7-16 6.7-5.5 2-14.5 4.9-20 6.3-5.5 1.4-15 3.4-21 4.4-8.1 1.3-16.8 1.7-32.5 1.7-11.8 0-28.3-0.5-36.5-1.3-8.3-0.7-20.6-2.1-27.5-3.2-6.9-1.1-15.4-2.6-19-3.5-3.6-0.8-9-2.3-12-3.1-3-0.9-9.6-2.9-14.5-4.6-5-1.6-13.5-5-19-7.6-5.5-2.6-13.4-7-17.5-9.8-4.1-2.9-10.4-8-13.8-11.5-3.5-3.5-8.3-9.2-10.6-12.8-2.4-3.6-5.5-9.4-6.9-13-1.4-3.6-3.3-9.7-4.1-13.5-0.8-3.9-1.8-10.4-2.1-14.5-0.5-4.8-0.1-12.6 0.9-21.5 0.9-7.7 2.4-16.5 3.4-19.5 1-3 3.4-8 5.4-11 1.9-3 5.9-7.7 8.9-10.3 3-2.7 8.1-6.2 11.4-7.8 3.3-1.6 9.6-3.8 14-5 5-1.3 12.7-2.2 20.5-2.6 10-0.4 14.9-0.1 24.7 1.6 6.8 1.1 16.5 3.5 21.5 5.2 5.1 1.7 12.4 4.7 16.3 6.6 3.8 1.9 9.9 5.4 13.5 7.8 3.6 2.4 9.1 7 12.3 10.2 3.4 3.3 7.1 8.4 8.8 11.8 1.6 3.3 3.3 8.2 3.8 11 0.5 2.8 0.6 6.8 0.1 9-0.5 2.2-1.3 5.6-1.9 7.5-0.6 1.9-2.6 6.1-8.1 15h4c2.6 0 5.5-0.9 8.2-2.7 2.4-1.4 6.9-5.1 10.2-8.2 3.2-3.1 8.2-8.5 11.1-12.1 2.8-3.6 6.6-9.2 8.3-12.5 1.7-3.3 3.8-8 4.7-10.5 0.8-2.5 1.5-7.2 1.5-10.5 0-3.7-0.8-7.6-1.9-10-1-2.2-3.4-5.5-5.2-7.3-1.9-1.9-6.3-4.8-9.9-6.4-3.6-1.7-9.9-4.1-14-5.3-4.1-1.2-10.7-2.9-14.5-3.8-3.9-0.9-11.1-2.3-16-3.1-5-0.8-14.2-2.2-20.5-3.1-6.3-0.9-16-2.6-21.5-3.6-5.5-1.1-13.2-2.9-17-4.1-3.9-1.1-9.9-3.4-13.5-5-3.6-1.6-9.6-5.1-13.5-7.6-3.8-2.6-10.5-8.3-15-12.7-4.4-4.5-10.5-11.9-13.6-16.5-3.1-4.7-6.5-10.3-7.7-12.5-1.1-2.2-3.2-7.4-4.6-11.5-1.5-4.1-3.5-10.7-4.4-14.5-0.9-4.2-1.6-11.1-1.5-17 0-5.5 0.5-12.7 1.1-16 0.6-3.3 1.4-7.6 1.7-9.5 0.4-1.9 1.3-6 2.1-9 0.8-3 2.2-7.5 3.1-10 0.9-2.5 3.5-8.6 5.8-13.5 2.4-5 5.8-11.3 7.6-14 1.8-2.8 5.6-7.9 8.5-11.5 2.8-3.6 7.6-8.8 10.5-11.5 3-2.8 8.1-7.1 11.4-9.6 3.3-2.6 8.9-6.4 12.5-8.6 3.6-2.2 9.4-5.4 13-7 3.6-1.7 9.2-4.2 12.5-5.6 3.3-1.4 10.5-3.8 16-5.5 5.5-1.6 13.4-3.6 17.5-4.5 4.1-0.9 12-2.3 17.5-3.2 5.5-0.9 18.1-1.9 28-2.3 9.9-0.4 25.6-0.4 35 0zm351.7 0c9.5 0.4 21.6 1.4 26.8 2.2 5.2 0.9 12.6 2.3 16.5 3.2 3.8 0.9 11 2.9 16 4.6 4.9 1.6 13 5.1 18 7.6 4.9 2.6 12.8 7.7 17.5 11.3 4.7 3.6 11.2 9.9 14.5 14 3.3 4.1 8 11.2 10.4 15.9 2.4 4.7 5.3 11 6.3 14 1 3 2.7 9.3 3.8 14 1 4.7 2.4 14.3 3.1 21.5 1 10.2 1 16.3 0.1 28.2-1 12.4-1.7 16.6-3.9 22-2 5.1-4.2 8.3-8.7 12.8-3.4 3.4-8.6 7.2-11.6 8.7-3 1.4-8.2 3.3-11.5 4.2-3.3 0.9-10.1 1.9-15 2.3-6.3 0.4-12 0.1-19-1.1-5.5-0.9-12.9-2.5-16.5-3.6-3.6-1-8.5-2.6-11-3.5-2.5-0.9-8.6-3.6-13.5-6-5-2.4-13.1-7-18-10.2-5-3.3-11.5-8.4-14.6-11.4-3-3-6.3-6.6-7.2-8.2-0.9-1.5-1.7-3.9-1.7-5.5-0.1-2 1.9-4.9 7.4-11.2 4.2-4.7 9-11.2 10.7-14.5 2.4-4.4 3.3-7.4 3.3-11.1 0.1-3.2-0.5-5.8-1.4-6.9-0.8-1-3-2.4-4.8-3.2-1.7-0.7-4.6-1.3-6.2-1.3-1.7 0-5.8 0.9-9.3 2-4.6 1.5-9.2 4.3-17.6 10.8-6.3 4.8-13 10.5-15 12.8-2 2.2-4.2 6.2-5 9-1.1 3.8-1.2 6-0.4 9.9 0.6 2.7 2.6 8.1 4.4 11.9 1.9 3.8 5.2 8.9 7.4 11.4 2.2 2.5 5.8 5.7 8 7.2 2.2 1.5 8.5 5 14 7.8 5.5 2.8 16.7 7.7 25 11 8.2 3.2 18.8 7.3 23.5 9.1 4.7 1.8 12.3 4.8 17 6.7 4.7 2 13.9 6.2 20.5 9.4 6.6 3.2 16.7 9.2 22.5 13.3 5.8 4.1 13.9 11 18.1 15.3 4.1 4.4 9.6 10.8 12.1 14.4 2.5 3.6 6.4 10.1 8.6 14.5 2.2 4.4 5.5 12.7 7.3 18.5 2.7 9.1 3.3 12.4 3.7 24.5 0.4 11.1 0.1 15.7-1.3 22-1 4.4-2.8 10.7-4 14-1.3 3.3-3.8 8.7-5.5 12-1.8 3.3-5.1 8.5-7.3 11.5-2.2 3-7.5 9-11.6 13.4-4.2 4.3-11.2 10.6-15.6 13.9-4.4 3.4-11.4 8.1-15.5 10.6-4.1 2.4-11.6 6.3-16.5 8.7-5 2.3-14 5.8-20 7.8-6.1 2-13.7 4.3-17 5.1-3.3 0.7-11 2.2-17 3.2-8.1 1.3-16.6 1.7-32.5 1.7-11.8 0-28.3-0.5-36.5-1.3-8.3-0.7-20.6-2.1-27.5-3.2-6.9-1.1-15.4-2.6-19-3.5-3.6-0.8-9-2.2-12-3.1-3-0.9-9.6-2.9-14.5-4.6-5-1.6-13.5-5.1-19-7.6-5.5-2.6-13.6-7.2-18-10.3-4.4-3-11.2-8.9-15-12.9-3.9-4.1-8.8-10.3-10.9-13.9-2.1-3.6-5.1-10.4-6.7-15.3-1.8-5.4-3.2-12.5-3.8-19-0.6-6.4-0.6-14.6 0-22.2 0.5-6.6 1.9-15.4 3.1-19.5 1.1-4.1 3-9.3 4.2-11.5 1.2-2.2 5-6.9 8.6-10.5 3.6-3.6 8.5-7.6 11-8.8 2.5-1.3 7-3.2 10-4.2 3-1.1 9-2.6 13.2-3.4 4.3-0.9 12.2-1.6 17.5-1.6 5.4 0 15.1 0.9 21.5 2 6.5 1.1 16 3.4 21 5.1 5.1 1.7 13.1 5 17.6 7.3 4.6 2.2 12 6.9 16.5 10.2 5 3.7 10 8.6 12.7 12.3 2.5 3.4 5.3 8.1 6.2 10.4 1.1 2.6 1.7 7.1 1.7 11.9 0.1 7.1-0.3 8.6-3.9 16.3-2.2 4.7-4.5 8.5-5 8.5-0.6 0-1 0.4-1 1 0 0.5 1.9 1 4.2 1 3.5 0.1 5.4-0.7 10.3-4.3 3.3-2.4 8.7-7.2 12-10.6 3.3-3.5 7.7-8.6 9.7-11.5 2-2.8 5.3-8.5 7.3-12.6 2.8-5.7 3.9-9.2 4.3-14.5 0.4-5.2 0.1-8.2-1.1-11.5-0.9-2.5-3.4-6.3-5.5-8.4-2-2.2-6.6-5.3-10.2-6.9-3.6-1.6-9.9-4-14-5.2-4.1-1.2-10.7-2.9-14.5-3.8-3.9-0.9-11.1-2.3-16-3.1-5-0.8-14.2-2.2-20.5-3.1-6.3-0.9-14.7-2.3-18.5-3.1-3.9-0.8-8.4-1.7-10-2-1.7-0.3-6.2-1.4-10-2.5-3.9-1.1-10.6-3.8-15-5.9-4.4-2.1-11.2-6.1-15-9.1-3.9-2.9-8.7-6.8-10.9-8.8-2.1-2-7-7.9-11-13.1-3.9-5.2-9-13.3-11.3-18-2.3-4.7-5.1-11.4-6.3-15-1.2-3.6-2.7-11-3.5-16.5-1.1-8.3-1.1-12.1 0-22.5 0.8-6.9 2.1-15.4 3-19 0.9-3.6 2.6-9.2 3.7-12.5 1.1-3.3 3.8-9.8 5.9-14.5 2.2-4.7 6.4-12.1 9.4-16.5 2.9-4.4 8.4-11.4 12.2-15.5 3.9-4.1 11.2-10.8 16.4-14.7 5.2-4 9.7-7.3 10.1-7.3 0.5 0 2.9-1.4 5.5-3.2 2.7-1.8 9.5-5.3 15.3-7.9 5.8-2.6 15.2-6.1 21-7.9 5.8-1.8 13.4-3.9 17-4.7 3.6-0.7 11.7-2.3 18-3.3 6.4-1.1 19.5-2.3 29.5-2.6 9.9-0.4 18.1-0.7 18.2-0.8 0.1 0 7.9 0.2 17.5 0.6zm-3137.2 0.3c17 0.2 22 0.7 29.5 2.5 4.9 1.2 12.1 3.6 16 5.4 4.1 1.9 9.5 5.5 13 8.8 3.9 3.6 7.1 7.7 9.2 11.9 1.8 3.5 3.9 10 4.8 14.4 0.8 4.4 1.5 12.5 1.5 18 0 5.5-0.7 18.1-1.5 28-0.9 9.9-2 22-2.6 27-0.5 4.9-1 20.2-0.9 34 0 13.7 0.5 32 1 40.5 0.6 8.5 1.5 20.4 2.1 26.5 0.5 6 1.6 15.3 2.5 20.5 0.8 5.2 2.2 12.9 3 17 0.9 4.1 3.2 13.1 5.1 20 1.9 6.9 4.7 15 6.2 18 2.3 5 2.9 5.5 6.1 5.8 2.7 0.3 4.7-0.5 8.5-3.1 2.7-1.8 8-6.9 11.7-11.3 3.6-4.3 9-11.7 17.3-24.8l0.3-59.6c0.3-42.4 0-62.2-0.8-69-0.7-5.2-2.3-14.2-3.5-20-1.3-5.8-3.5-14.1-5-18.5-1.5-4.4-4.3-11.2-6.2-15-1.9-3.9-5.1-9.9-7.1-13.5-3-5.5-3.4-7.2-3-11 0.2-2.5 1.3-6.3 2.3-8.5 1-2.2 5.5-7.6 9.9-12.1 5.2-5.1 11.2-9.9 16.6-13.1 4.7-2.8 11.9-6.5 16-8.2 4.1-1.8 10-4.1 13-5.1 3-1 8.9-2.6 13-3.7 6.1-1.5 11.5-1.8 29-1.8 17.2 0 23.1 0.4 29.5 1.8 4.4 1 10.9 2.9 14.5 4.2 3.6 1.4 8.5 3.8 11 5.4 2.5 1.6 6 4.4 7.9 6.3 1.8 1.8 4.4 4.9 5.7 6.8 1.3 1.9 3.3 6 4.5 9 2 4.9 2.3 7.9 2.7 26 0.2 11.3-0.1 27-0.7 35-0.6 8-1.8 22.1-2.6 31.5-0.8 9.3-2.1 25.5-3 36-0.9 10.4-2 24.4-2.5 31-0.5 6.6-1 24.4-1 39.5 0 24.5 0.3 28.5 2.1 36.5 1.2 4.9 3.7 12.1 5.5 16 1.9 4 6.5 10.7 10.6 15.5 4.1 4.7 8.7 11.2 10.3 14.5 2.6 5.2 3 7.3 3.4 16.5 0.3 9.6 0.1 11.3-2.8 20.5-1.9 5.9-5.4 13.6-8.6 19-2.9 4.9-8.7 12.8-12.7 17.5-4.1 4.7-9.7 10.5-12.4 12.9-2.7 2.4-7.6 6.3-10.9 8.6-3.3 2.4-7.6 5.2-9.5 6.3-1.9 1.2-6.7 3.6-10.5 5.5-3.9 1.9-9.3 4.1-12 5-2.8 0.9-8.6 2.3-13 3.2-4.4 0.8-13.5 1.5-20.3 1.5-6.7 0-17.7-0.5-24.5-1-6.7-0.6-15.1-1.9-18.7-3-3.7-1-7.9-3.1-9.6-4.7-1.8-1.5-3.5-4.2-4-5.8-0.4-1.7-0.3-9.2 0.2-16.9 0.5-7.6 0.7-21.7-0.1-48.6l-4.9 8.2c-2.7 4.6-8.1 12.6-12 17.8-3.9 5.2-11.4 13.7-16.6 19-5.2 5.2-12.4 11.7-16 14.4-3.6 2.6-9.7 6.7-13.5 8.9-3.9 2.3-10.2 5.3-14 6.8-3.9 1.5-10.6 3.5-15 4.4-5.5 1.1-10.1 1.5-14.5 1-3.6-0.3-9.9-1.4-14-2.5-4.1-1-9.5-2.6-12-3.5-2.5-0.9-7.4-3.2-11-5.1-3.6-1.9-9.4-5.6-13-8.3-3.6-2.7-9.2-7.7-12.5-11.2-3.3-3.5-8.5-10-11.6-14.4-3.1-4.4-7.5-11.6-9.7-16-2.2-4.4-5.5-11.8-7.2-16.5-1.7-4.7-4-11.9-5.1-16-1.1-4.1-2.9-12-3.9-17.5-1-5.5-2.4-15.9-3-23-0.7-7.2-1.6-26.3-2-42.5-0.4-16.2-0.8-50.9-0.8-77-0.2-36.6-0.6-49.5-1.7-56-0.8-4.7-2.2-11.7-3.1-15.5-0.9-3.9-2.3-9.3-3.1-12-0.8-2.8-2.6-7.9-4-11.5-1.4-3.6-3.7-8.8-5.1-11.5-1.3-2.8-3.8-6.9-5.3-9.3-2.2-3.2-2.9-5.4-2.9-9.2 0-2.8 0.7-6.5 1.6-8.3 0.9-1.7 3.5-5.6 5.8-8.6 2.2-2.9 6.8-7.5 10.1-10.1 3.3-2.7 8.9-6.6 12.5-8.8 3.6-2.1 9.9-5.4 14-7.1 4.1-1.8 10-4.1 13-5.1 3-1 8.4-2.5 12-3.4 3.6-0.9 7.8-1.8 9.5-2 1.6-0.2 12.2-0.3 23.5-0.1zm864 0c19.4 0.3 24 0.7 33.5 2.8 6 1.4 15.9 4.1 22 6.2 6 2 15.9 6.3 21.9 9.4 6 3.1 11.6 6 12.5 6.6 0.9 0.5 4.1 2.6 7.1 4.7 3 2 9.3 7 14 11 4.7 4.1 11.4 10.6 14.9 14.4 3.6 3.8 9.4 10.9 13.1 15.9 3.6 4.9 8.2 11.7 10.2 15 2 3.3 5.6 9.8 8.1 14.5 2.4 4.7 6 12.5 8 17.5 1.9 4.9 4.4 11.7 5.5 15 1.1 3.3 3 9.4 4.1 13.5 1.1 4.1 2.9 12 4 17.5 1.1 5.5 2.7 15.8 3.6 23 0.8 7.4 1.5 21 1.5 31.5 0 12.5-0.7 23.2-2 33-1 8-2.6 17.6-3.4 21.5-0.8 3.8-2.4 10.4-3.5 14.5-1.1 4.1-3.1 10.9-4.4 15-1.4 4.1-3.5 10-4.7 13-1.2 3-4 9.3-6.2 14-2.2 4.7-6.3 12.3-9.1 17-2.8 4.7-8.3 12.8-12.2 18-3.9 5.2-11.1 13.4-15.8 18.2-4.8 4.9-13.5 12.4-19.5 16.8-5.9 4.4-15.4 10.4-21.2 13.4-5.8 3-12.5 6.2-15 7-2.5 0.9-7 2.5-10 3.5-3 1.1-8.2 2.6-11.5 3.4-3.3 0.9-10.7 2.4-16.5 3.3-7.4 1.3-15.8 1.8-28.5 1.8-11.5 0-22-0.6-29-1.7-6.1-0.9-14.2-2.3-18-3.2-3.9-0.9-10.6-2.7-15-4.1-4.4-1.4-12.3-4.4-17.5-6.7-5.2-2.2-12-5.4-15-7-3-1.7-7.5-4.4-10-6-2.5-1.7-7.9-5.6-12-8.7-4.1-3.1-11.3-9.5-16-14.1-4.7-4.6-11.3-11.8-14.6-15.9-3.2-4.1-8.5-11.6-11.5-16.5-3.1-5-7.1-11.9-8.9-15.5-1.8-3.6-4.8-10.1-6.7-14.5-1.9-4.4-4.3-10.5-5.3-13.5-1.1-3-3.1-9.6-4.5-14.5-1.4-5-3.5-13.3-4.5-18.5-1.1-5.2-2.7-15.6-3.6-23-1-8.1-1.7-21.2-1.7-32.5 0-12.3 0.6-23.7 1.7-32.5 0.9-7.4 2.6-17.6 3.7-22.5 1-5 2.5-11.5 3.3-14.5 0.7-3 2.5-9.1 4-13.5 1.5-4.4 3.9-10.9 5.3-14.5 1.4-3.6 5-11.5 8-17.5 3-6.1 8.3-15.3 11.7-20.5 3.5-5.2 9-12.9 12.3-17 3.3-4.1 9.8-11.1 14.4-15.5 4.6-4.5 11.8-10.6 15.9-13.7 4.1-3 10.4-7.3 14-9.5 3.6-2.2 9.2-5.4 12.5-7 3.3-1.7 8.9-4.2 12.5-5.6 3.6-1.4 8.5-3.2 11-4 2.5-0.8 7.2-2.2 10.5-3.1 3.3-0.8 9.7-2.2 14.2-3 4.6-0.7 10-1.6 12-1.9 2.1-0.3 13.9-0.3 26.3-0.2zm-22 95.7c-1.9 1.9-4.9 6.2-6.7 9.4-1.7 3.3-3.9 7.9-4.8 10.4-0.9 2.5-2.3 7-3.1 10-0.9 3-2.2 8.6-3 12.5-0.8 3.8-2.2 12.4-3 19-0.8 6.6-1.8 22.1-2.1 34.5-0.4 16.7-0.1 27.3 1.1 41 0.9 10.2 2.3 23 3.2 28.5 0.9 5.5 2.7 15.2 4.1 21.5 1.4 6.3 4.3 16.7 6.4 23 2 6.3 5.3 14.3 7.1 17.7 1.8 3.4 5.2 8.7 7.5 11.8 2.5 3.1 6.1 6.4 8.5 7.7 2.7 1.3 6.2 2.2 9.3 2.2 3.9 0 5.8-0.5 8.5-2.6 1.9-1.4 4.8-4.5 6.4-6.9 1.6-2.4 3.9-7.1 5.2-10.4 1.2-3.3 3.2-9.8 4.4-14.5 1.2-4.7 2.4-10.3 2.6-12.5 0.3-2.2 0.9-6.5 1.5-9.5 0.5-3 1.4-13.2 2-22.5 0.7-10.1 0.9-26.9 0.5-41.5-0.3-13.5-1.3-30.6-2.1-38-0.9-7.4-1.8-15.1-2.1-17-0.2-1.9-1.3-8.2-2.4-14-1-5.8-3.1-15.2-4.6-21-1.5-5.8-4.3-14.3-6.2-19-1.9-4.7-4.9-10.8-6.7-13.5-1.8-2.8-4.8-6.4-6.6-8.1-1.9-1.7-5-3.6-6.9-4.3-1.9-0.6-4.2-1.1-5-1.1-0.8 0-3.3 0.9-5.5 1.8-2.2 1-5.6 3.4-7.5 5.4zm949.5-95.7c17 0.3 24.1 0.8 31.5 2.3 5.2 1.1 12 2.7 15 3.5 3 0.8 8.9 2.7 13 4.2 4.1 1.5 11.8 4.8 17 7.3 5.2 2.6 13.3 7.2 18 10.2 4.7 3.1 11.4 8.1 15 11.1 3.6 2.9 9.6 8.5 13.4 12.4 3.8 3.8 9.6 10.4 12.9 14.5 3.3 4.1 7.6 10 9.5 13 2 3 5.9 9.5 8.7 14.5 2.8 4.9 7.4 14.4 10.3 21 2.8 6.6 6.5 16.3 8.2 21.5 1.6 5.2 4.4 15.6 6 23 1.6 7.4 3.7 19.1 4.6 26 1.2 8.4 1.7 19.5 1.7 33.5 0 13.9-0.6 25-1.7 33-0.9 6.6-2.3 15.6-3.2 20-0.9 4.4-2.5 11.4-3.5 15.5-1.1 4.1-3.1 10.9-4.5 15-1.4 4.1-4.2 11.5-6.2 16.5-2 4.9-5.6 12.8-8 17.5-2.4 4.7-7.4 13-10.9 18.5-3.6 5.5-8.6 12.5-11.1 15.5-2.6 3-7.6 8.6-11.2 12.4-3.6 3.7-10.3 9.8-15 13.6-4.7 3.7-11 8.3-14 10.2-3 1.9-8.4 5.1-12 7-3.6 1.9-10.7 5.2-15.8 7.2-5 2-13.6 4.8-19 6.2-5.3 1.4-14.2 3.3-19.7 4.2-6.5 1-16.3 1.6-28 1.6-11.6 0-21.9-0.6-29-1.7-6.1-0.9-14.2-2.3-18-3.2-3.9-0.9-11.7-3.2-17.5-5.1-5.8-1.9-14.3-5.3-19-7.5-4.7-2.2-12.3-6.3-17-9.1-4.7-2.8-11.2-7.2-14.5-9.7-3.3-2.5-10.4-8.8-15.8-14.1-5.5-5.2-13.1-13.8-17.1-19-4-5.2-9.4-13.1-12.1-17.5-2.7-4.4-6.8-12.1-9.3-17-2.4-5-5.8-12.6-7.4-17-1.7-4.4-3.7-10-4.5-12.5-0.7-2.5-2.2-7.7-3.3-11.5-1-3.9-2.8-11.5-3.9-17-1.1-5.5-2.8-16.5-3.7-24.5-1.2-11.1-1.5-19.6-1.1-36 0.3-11.8 1.2-25.8 2-31 0.8-5.2 2.2-13.1 3-17.5 0.9-4.4 2.8-12.1 4.2-17 1.4-5 3.5-11.7 4.6-15 1.1-3.3 3.6-9.6 5.4-14 1.8-4.4 5.3-11.8 7.7-16.5 2.4-4.7 6.6-11.9 9.2-16 2.7-4.1 7.1-10.4 9.9-14 2.8-3.6 7.8-9.6 11.2-13.4 3.3-3.8 10-10.3 15-14.4 4.9-4.2 12.8-10.1 17.5-13.2 4.7-3 13-7.7 18.5-10.4 5.5-2.7 15.2-6.5 21.5-8.6 6.3-2.1 16.6-4.6 22.8-5.7 6.2-1.1 12.7-2.2 14.5-2.5 1.8-0.3 13.1-0.5 25.2-0.3zm-22.3 97.1c-2.4 2.7-5.3 6.9-6.4 9.4-1.2 2.5-2.8 6.1-3.6 8-0.7 1.9-2 5.7-2.8 8.5-0.8 2.7-2.4 9.3-3.5 14.5-1.1 5.2-2.7 15.8-3.6 23.5q-1.7 14-1.7 38c0 15.1 0.7 29.9 1.7 40 0.9 8.8 2.5 21.4 3.7 28 1.1 6.6 3.3 17.2 4.9 23.5 1.6 6.3 4.3 15.3 6.1 20 1.7 4.7 4.7 11.4 6.7 15 2 3.6 5.7 8.7 8.2 11.4 2.5 2.6 5.7 5.4 7.1 6.1 1.4 0.7 4.1 1.5 6 1.9 1.9 0.3 5.1 0.2 7-0.3 2-0.6 5.1-2.7 7.2-5 2.1-2.3 4.8-6 5.9-8.4 1.2-2.3 2.8-6 3.6-8.2 0.8-2.2 2.3-7.2 3.3-11 1-3.9 2.9-13.1 4.1-20.5 2.1-12.5 2.3-16.6 2.3-54.5 0-36.4-0.3-42.8-2.2-57-1.2-8.8-3-20.5-4.1-26-1.1-5.5-2.6-12.9-3.5-16.5-0.8-3.6-2.7-10.1-4.2-14.5-1.4-4.4-4.2-11.2-6.1-15-1.9-3.9-4.9-8.8-6.7-11-1.8-2.2-5.2-5-7.7-6.2-2.4-1.3-5.5-2.3-6.9-2.3-1.4 0-4.3 0.9-6.5 1.9-2.2 0.9-5.9 4-8.3 6.7z"/></symbol>
+</svg>
+<div id="loader" aria-hidden="true"><div class="wrap"><svg class="wm" viewBox="0 0 4096 845"><use href="#wm"/></svg></div></div>
+<div class="toast" role="status"></div>
+
+<div class="top">
+  <a class="home" href="#hero" aria-label="Início"><span></span></a>
+  <nav class="menu" aria-label="Seções"><a href="#sets">Sets</a><a href="#bio">Bio</a><a href="#fotos">Fotos</a><a href="#video">Vídeo</a><a href="#booking">Booking</a></nav>
+</div>
+
+<main>
+<section id="hero">
+  <div class="herocard">
+    <div class="bg"><img class="on" src="assets/hero.webp" alt="eugostodisso de blazer rosa tocando numa cabine"><img src="assets/hero2.webp" alt="eugostodisso de fone, iluminado de vermelho, mixando"><img src="assets/hero3.webp" alt="eugostodisso tocando vinil na Baileárica"><img src="assets/hero4.webp" alt="eugostodisso numa praça do centro de São Paulo à noite"></div>
+    <div class="dots" id="hdots" aria-label="Fotos do topo"></div>
+    <div class="in">
+      <h1 aria-label="eugostodisso"><svg class="wm w1" viewBox="0 0 4096 845" aria-hidden="true"><use href="#wm"/></svg></h1>
+      <div class="line"><p>DJ <i>_ São Paulo</i> &nbsp; Carmem <i>_ residente e curador</i> &nbsp; Baileárica <i>_ residente e produtor</i></p><a class="btn lite" href="#booking">Booking</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="sets">
+  <div id="setlist"></div>
+  <div class="scplayer" id="scplayer"><iframe id="scw" title="Player SoundCloud de eugostodisso" allow="autoplay"></iframe></div>
+</section>
+
+<section id="manifesto">
+  <div class="shape" aria-hidden="true"></div>
+  <div class="in">
+    <h2>Quem gosta, <span class="serif">gosta.</span><br>Quem não gosta, <span class="serif">curte.</span></h2>
+    <a class="btn" href="#bio">Bio</a>
+  </div>
+  <svg class="edge" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><polygon fill="#EBE08A" points="0,3 22,0 44,5 58,3 58,0 100,0 100,12 0,12"/><polygon fill="#B06BEB" points="58,0 74,0 72,8 60,6"/><polygon fill="#5E9BFF" points="0,7 30,4 52,8 70,10 100,5 100,12 0,12"/></svg>
+</section>
+
+<section id="lugares">
+  <h2>Por onde passou</h2>
+  <div class="prow"><span class="pl tag">Festas</span><span class="pl">A_TEMP</span><span class="pl grow">Baileárica</span><span class="pl">Caldo</span></div>
+  <div class="prow"><span class="pl">FurtaPocket</span><span class="pl">Moita</span><span class="pl grow">Orgasticah</span><span class="pl">Quack</span></div>
+  <div class="prow"><span class="pl tag b">Clubs e pistas</span><span class="pl grow">Carmem</span><span class="pl">Ephigênia</span><span class="pl">Caracol</span></div>
+  <div class="prow"><span class="pl">Bar do Netão</span><span class="pl">Lote</span><span class="pl grow">Presidenta</span></div>
+  <div class="prow"><span class="pl dark grow">e dezenas de afters pelo submundo de São Paulo</span></div>
+  <svg class="edge" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" style="margin-top:5vw;margin-bottom:-6vw"><polygon fill="#FF2B5C" points="0,8 18,3 40,7 64,2 82,6 100,1 100,12 0,12"/></svg>
+</section>
+
+<section id="fotos">
+  <div class="head"><h2>Fotos</h2><div class="arrows"><button class="arr" id="fprev" aria-label="Fotos anteriores">←</button><button class="arr" id="fnext" aria-label="Próximas fotos">→</button></div></div>
+  <div class="rot" id="rot" aria-label="Fotos de divulgação"><div class="rtrack" id="rtrack">
+    <div class="fcard"><img src="assets/g2.webp" alt="eugostodisso de jaqueta rosa e saia florida numa praça do centro de São Paulo à noite" draggable="false"></div>
+    <div class="fcard"><img src="assets/g5.webp" alt="eugostodisso tocando vinil na Baileárica" draggable="false"></div>
+    <div class="fcard"><img src="assets/g3.webp" alt="eugostodisso na cabine, de jaqueta colorida" draggable="false"></div>
+    <div class="fcard"><img src="assets/g7.webp" alt="eugostodisso sorrindo num balanço de tecido vermelho" draggable="false"></div>
+    <div class="fcard"><img src="assets/g1.webp" alt="eugostodisso de blazer rosa tocando numa cabine" draggable="false"></div>
+    <div class="fcard"><img src="assets/g6.webp" alt="eugostodisso de terno rosa e óculos escuros diante de um muro" draggable="false"></div>
+    <div class="fcard"><img src="assets/g9.webp" alt="eugostodisso de sobretudo andando num terraço" draggable="false"></div>
+    <div class="fcard"><img src="assets/g8.webp" alt="eugostodisso de fone, iluminado de vermelho, mixando" draggable="false"></div>
+    <div class="fcard"><img src="assets/bio.webp" alt="Retrato de eugostodisso sorrindo, de bigode e casaco claro" draggable="false"></div>
+  </div></div>
+  <div class="dl">
+    <a class="btn" href="https://drive.google.com/drive/folders/1pSl65SEDY0dNa2Nr4ovY1JKx3sVrOLhF" target="_blank" rel="noopener">Baixar fotos em alta ↗</a>
+    <a class="btn lite" href="https://drive.google.com/drive/folders/1HJIhnBtiVX3IBwUf_7jnKdQGKDWvuSM7" target="_blank" rel="noopener">Vídeos ↗</a>
+  </div>
+</section>
+
+<section id="bio">
+  <div class="stk" aria-hidden="true"></div>
+  <p class="lbl">eugostodisso</p>
+  <h2>Bio</h2>
+  <div class="bgrid" id="biotext">
+    <article class="bc c1"><h3>Quem é</h3><p>A persona multicriativa de Vini Vasconcellos que atua há 6 anos nas cabines, DJ residente e curador do Bar Carmem e DJ residente e produtor da Baileárica.</p></article>
+    <article class="bc c2"><h3>O som</h3><p>Seus sets guiam o público por uma viagem sensorial onde o tempo se dobra: memórias de um passado que talvez nunca existiu se entrelaçam com vislumbres de um futuro utópico em paisagens sonoras compostas por synths atmosféricos, basslines calorosas e percussões orgânicas que sobrepõem camadas de timbres em grooves densos.</p></article>
+    <article class="bc c3"><h3>O convite</h3><p class="xl">Um convite ao transe, ao sorriso no escuro, ao corpo em suspensão.</p></article>
+    <article class="bc c4" data-long><h3>A estrada</h3><p>Já levou sua curadoria pulsante para festas como A_TEMP, Baileárica, Caldo, FurtaPocket, Moita, Orgasticah, Quack, além das pistas do Carmem, Ephigênia, Caracol, Bar do Netão, Lote, Presidenta e dezenas de afters pelo submundo de São Paulo.</p></article>
+  </div>
+  <div class="tools"><button class="btn" data-copy="long">Copiar bio</button><button class="btn lite" data-copy="mini">Copiar minibio</button></div>
+  <svg class="edge" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:-1px"><polygon fill="#DDB0E8" points="0,9 16,4 34,8 50,1 70,6 86,3 100,7 100,12 0,12"/></svg>
+</section>
+
+<section id="video">
+  <div class="vhead"><h2>Ao vivo na Veneno</h2><p>GURLZ — eugostodisso. Gravado em 21 de fevereiro de 2026.</p></div>
+  <div class="vstage">
+    <div class="poly a"><div class="m"><img src="assets/veneno.webp" alt="eugostodisso tocando no estúdio da Veneno, com o letreiro neon azul ao fundo" loading="lazy"></div><span class="st">Rádio<br>Veneno</span></div>
+    <div class="ytbox" id="ytbox"><a class="btn" href="https://www.youtube.com/watch?v=UW3KxTURPmk&t=3407s" target="_blank" rel="noopener">▶ Assistir no YouTube ↗</a></div>
+    <div class="poly b"><div class="m"><img src="assets/g4.webp" alt="eugostodisso tocando sob luz azul e rosa" loading="lazy"></div><span class="st">Na<br>pista</span></div>
+  </div>
+  <svg class="edge" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" style="margin:4vw calc(-1*var(--pad)) -4.1vw;width:calc(100% + 2*var(--pad))"><polygon fill="#1B0F8C" points="0,6 24,10 46,3 66,8 100,2 100,12 0,12"/></svg>
+</section>
+
+<section id="booking">
+  <div class="bcard">
+    <div><h2>Chama pra tocar</h2><p>Bookings por WhatsApp ou e-mail.</p>
+      <div class="bt"><a class="btn" href="https://wa.me/5511975739145" target="_blank" rel="noopener">WhatsApp (11) 97573-9145 ↗</a><a class="btn lite" href="mailto:vini@tinto.social">vini@tinto.social</a></div></div>
+    <div class="who"><img src="assets/c_swing.webp" alt="eugostodisso sorrindo num balanço de tecido vermelho" loading="lazy"></div>
+  </div>
+  <div class="dcard">
+    <div class="stk" aria-hidden="true"><span></span></div>
+    <h2>Leva o kit</h2><p>Logo, fotos em alta, vídeos e bio num lugar só.</p>
+    <div class="bt"><a class="btn" href="assets/logo.svg" download="eugostodisso-logo.svg" id="dlogo">Logo (SVG)</a><button class="btn lite" data-copy="long">Copiar bio</button><a class="btn lite" href="https://drive.google.com/drive/folders/13wHJyFsL9JeZdSGqLvgjqoktc39gFBhn" target="_blank" rel="noopener">Material completo ↗</a></div>
+  </div>
+  <svg class="edge" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" style="margin:6vw calc(-1*var(--pad)) calc(-8vw - 1px);width:calc(100% + 2*var(--pad))"><polygon fill="#FF2B5C" points="0,4 20,9 42,2 60,7 80,3 100,8 100,12 0,12"/></svg>
+</section>
+</main>
+
+<footer>
+  <div class="fgrid" style="padding-top:5vw">
+    <div class="fc links"><a class="big" href="#sets">Sets</a><a class="big" href="#bio">Bio</a><a class="big" href="#fotos">Fotos</a><a class="big" href="#video">Vídeo</a><a class="big" href="#booking">Booking</a>
+      <div class="bt"><a class="btn sm lite" href="https://soundcloud.com/eugostodisso" target="_blank" rel="noopener">SoundCloud ↗</a><a class="btn sm lite" href="https://www.instagram.com/eugostodisso" target="_blank" rel="noopener">Instagram ↗</a></div></div>
+    <div class="fc dark"><h3>Dança comigo</h3><p>eugostodisso<br>São Paulo, Brasil</p>
+      <div class="bt"><a class="btn sm lite" href="https://wa.me/5511975739145" target="_blank" rel="noopener">(11) 97573-9145 ↗</a><a class="btn sm lite" href="mailto:vini@tinto.social">vini@tinto.social ↗</a></div></div>
+    <div class="fc pic"><img src="assets/g6.webp" alt="eugostodisso de terno rosa e óculos escuros diante de um muro" loading="lazy"></div>
+  </div>
+  <div class="fwm" aria-hidden="true"><svg class="wm" viewBox="0 0 4096 845"><use href="#wm"/></svg></div>
+  <div class="legal"><span>eugostodisso _ São Paulo</span><span>presskit 2026</span></div>
+</footer>
+
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/lenis.min.js"></script>
+<script>
+/* ====== EDITE AQUI ======
+   Os sets vêm direto do seu perfil no SoundCloud e tocam aqui no site.
+   MAX_SETS: quantos mostrar. DESTAQUES: trechos de título para escolher e ordenar (vazio = os mais recentes).
+   Ex.: const DESTAQUES=['NOIA CONSCIENTE','Voga Live','Plasma']; */
+const SC_PROFILE='https://soundcloud.com/eugostodisso', MAX_SETS=6, DESTAQUES=[];
+const FOTOS_SETS=['g5','g3','g8','g7','g2','bio','g1','g9'];
+const YT_ID='UW3KxTURPmk', YT_START=3407;
+
+(function(){
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const loader=$('#loader');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOUCH=matchMedia('(hover:none)').matches;
+const EMBED_OK=(()=>{try{return window.self===window.top}catch(e){return false}})(); // em preview embutido, iframes externos são bloqueados
+const killLoader=()=>loader&&loader.remove();
+setTimeout(killLoader,4500);
+const toast=$('.toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)};
+
+/* --- enquadramento: ponto focal de cada foto --- */
+const FOCO={hero2:'40% 12%',hero3:'30% 38%',hero4:'50% 55%',hero:'55% 12%',g1:'55% 18%',g2:'50% 66%',g3:'50% 38%',g4:'45% 38%',g5:'30% 42%',g6:'50% 28%',g7:'42% 38%',g8:'40% 18%',g9:'55% 50%',bio:'50% 32%',veneno:'35% 42%'};
+const foco=img=>{const k=(img.getAttribute('src')||'').replace(/^.*\/|\.webp$/g,'');if(FOCO[k])img.style.objectPosition=FOCO[k]};
+$$('img').forEach(foco);
+
+/* --- hero: fotos em rodízio --- */
+const hi=$$('.herocard .bg img'),hd=$('#hdots');let hn=0,ht;
+const hgo=n=>{hn=(n+hi.length)%hi.length;hi.forEach((im,i)=>im.classList.toggle('on',i===hn));$$('button',hd).forEach((b,i)=>b.classList.toggle('on',i===hn));clearInterval(ht);if(!RM)ht=setInterval(()=>hgo(hn+1),5000)};
+hi.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Foto '+(i+1));b.onclick=()=>hgo(i);hd.appendChild(b)});hgo(0);
+
+/* --- sets: lista do perfil + player embutido (API oficial do widget do SoundCloud) --- */
+const HV=['#E9FF4A','#9CF2CF','#DDB0E8','#FF8FE0','#5E9BFF','#EBE08A'];
+const list=$('#setlist'),scBox=$('#scplayer'),scF=$('#scw');let W=null,rows=[],cur=-1,playing=false;
+const btnTxt=(r,t)=>{const b=$('.btn',r);b.innerHTML=`<span class="roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`};
+const mark=()=>rows.forEach(r=>{const on=r._i===cur&&playing;r.classList.toggle('on',r._i===cur);btnTxt(r,on?'❚❚ Pausar':'▶ Ouvir')});
+const addRow=(titulo,nota,img,i,href)=>{const row=document.createElement('div');row.className='srow';row._i=i;
+  row.innerHTML=`<${href?'a target="_blank" rel="noopener"':'button type="button"'} class="spill" style="--hv:${HV[rows.length%HV.length]}"><h3></h3><span class="btn">▶ Ouvir</span></${href?'a':'button'}><div class="simg"><img alt="" loading="lazy"></div>`;
+  const h=$('h3',row);h.textContent=titulo;if(nota){const sm=document.createElement('small');sm.textContent=nota;h.appendChild(sm)}
+  if(href)$('.spill',row).href=href;const im=$('img',row);im.src=img;foco(im);list.appendChild(row);rows.push(row);return row};
+const fallback=()=>{if(rows.length)return;addRow('Todos os sets','no SoundCloud','assets/g5.webp',0,SC_PROFILE)};
+const limpa=t=>(t||'').replace(/^\s*eugostodisso\s*[-–—:|]\s*/i,'').trim();
+const monta=sounds=>{let it=sounds.map((s,i)=>({s,i})).filter(o=>o.s&&o.s.title);
+  if(DESTAQUES.length){const pick=[];DESTAQUES.forEach(d=>{const f=it.find(o=>o.s.title.toLowerCase().includes(d.toLowerCase()));if(f&&!pick.includes(f))pick.push(f)});if(pick.length)it=pick}
+  it.slice(0,MAX_SETS).forEach((o,n)=>{const art=o.s.artwork_url?o.s.artwork_url.replace('-large','-t500x500'):`assets/${FOTOS_SETS[n%FOTOS_SETS.length]}.webp`;
+    const r=addRow(limpa(o.s.title),'',art,o.i);
+    $('.spill',r).addEventListener('click',()=>{if(cur===o.i){W.toggle()}else{W.skip(o.i);W.play()}})});
+  window.ScrollTrigger&&ScrollTrigger.refresh();if(!rows.length)fallback()};
+if(EMBED_OK){
+  scBox.classList.add('on');scF.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(SC_PROFILE)+'&color=%23ff2b5c&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false';
+  const sc=document.createElement('script');sc.src='https://w.soundcloud.com/player/api.js';
+  sc.onload=()=>{try{W=SC.Widget(scF);W.bind(SC.Widget.Events.READY,()=>{let n=0;const tenta=()=>W.getSounds(snd=>{const ok=snd.filter(x=>x&&x.title).length;if((ok>=Math.min(MAX_SETS,snd.length)||n++>8)&&!rows.length)monta(snd);else if(!rows.length)setTimeout(tenta,500)});tenta()});
+    const sync=p=>W.getCurrentSoundIndex(i=>{cur=i;playing=p;mark()});
+    W.bind(SC.Widget.Events.PLAY,()=>sync(true));W.bind(SC.Widget.Events.PAUSE,()=>sync(false));W.bind(SC.Widget.Events.FINISH,()=>sync(false))}catch(e){fallback()}};
+  sc.onerror=fallback;document.head.appendChild(sc);setTimeout(fallback,9000);
+}else fallback();
+
+/* --- texto que rola nos botões --- */
+$$('.btn').forEach(b=>{if(b.children.length||b.closest('.srow'))return;const t=b.textContent;b.innerHTML=`<span class="roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`;
+  b.addEventListener('pointerenter',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--px',e.clientX-r.left+'px');b.style.setProperty('--py',e.clientY-r.top+'px')})});
+
+/* --- copiar bio --- */
+const bio=mini=>['eugostodisso',...$$('#biotext .bc').filter(c=>!(mini&&c.hasAttribute('data-long'))).map(c=>$('p',c).textContent.trim())].join('\n\n');
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const mini=b.dataset.copy==='mini';try{await navigator.clipboard.writeText(bio(mini));say(mini?'Minibio copiada':'Bio copiada')}catch(e){say('Não deu para copiar aqui: selecione o texto da bio')}}));
+if(!EMBED_OK)$('#dlogo').addEventListener('click',e=>{e.preventDefault();say('Download disponível no site publicado')});
+
+/* --- fotos: galeria rotativa (gira sozinha, arrasta, setas) --- */
+const rot=$('#rot'),trk=$('#rtrack');let rx=0,rv=0,half=1,hover=false,drag=null;
+const measure=()=>{half=(trk.scrollWidth-2*parseFloat(getComputedStyle(trk).paddingLeft)+parseFloat(getComputedStyle(trk).gap))/2||1};
+if(RM){document.documentElement.classList.add('norot');$('#fprev').onclick=()=>rot.scrollBy({left:-rot.clientWidth*.7});$('#fnext').onclick=()=>rot.scrollBy({left:rot.clientWidth*.7})}
+else{
+  $$('.fcard',trk).forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');trk.appendChild(k)});
+  measure();addEventListener('resize',measure);$$('img',trk).forEach(i=>i.addEventListener('load',measure));
+  rot.addEventListener('pointerenter',()=>hover=true);rot.addEventListener('pointerleave',()=>hover=false);
+  rot.addEventListener('pointerdown',e=>{drag={x:e.clientX,rx,t:performance.now(),lx:e.clientX};rot.classList.add('drag');rot.setPointerCapture(e.pointerId)});
+  rot.addEventListener('pointermove',e=>{if(!drag)return;rx=drag.rx+(e.clientX-drag.x);rv=(e.clientX-drag.lx)*.9;drag.lx=e.clientX});
+  const up=()=>{drag=null;rot.classList.remove('drag')};rot.addEventListener('pointerup',up);rot.addEventListener('pointercancel',up);
+  const nudge=d=>{rv+=d*Math.min(innerWidth*.045,60)};
+  $('#fprev').onclick=()=>nudge(1);$('#fnext').onclick=()=>nudge(-1);
+  let last=performance.now();const tick=now=>{const dt=Math.min(50,now-last);last=now;
+    if(!drag){rx+=rv;rv*=.93;if(!hover&&Math.abs(rv)<.5)rx-=dt*.045}
+    rx=((rx%half)-half)%half;trk.style.transform=`translate3d(${rx}px,0,0)`;requestAnimationFrame(tick)};requestAnimationFrame(tick);
+}
+
+/* --- vídeo: player do YouTube embutido --- */
+if(EMBED_OK){const box=$('#ytbox'),load=()=>{if(box.dataset.on)return;box.dataset.on=1;const f=document.createElement('iframe');f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title='GURLZ — eugostodisso na Rádio Veneno';
+  f.src=`https://www.youtube.com/embed/${YT_ID}?start=${YT_START}&rel=0&playsinline=1`;box.appendChild(f)};
+  'IntersectionObserver'in window?new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){load();o.disconnect()}}),{rootMargin:'800px'}).observe(box):load()}
+
+if(!window.gsap||!window.ScrollTrigger||RM){killLoader();return}
+gsap.registerPlugin(ScrollTrigger);
+
+/* --- scroll suave --- */
+let lenis=null;
+if(window.Lenis){lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{duration:1.3,offset:-10}):t.scrollIntoView({behavior:'smooth'})}));
+
+/* --- ímã nos botões --- */
+if(!TOUCH)$$('.btn,.arr').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.35,ease:'power3.out'})});
+  el.addEventListener('pointerleave',()=>gsap.to(el,{x:0,y:0,duration:.9,ease:'elastic.out(1,.35)'}))});
+
+/* --- abertura --- */
+gsap.timeline({delay:1.15,onComplete:killLoader})
+  .to(loader,{yPercent:-100,duration:.85,ease:'power4.inOut'})
+  .from('.herocard',{scale:.9,borderRadius:120,duration:1.2,ease:'expo.out'},'-=.5')
+  .from('.herocard h1',{yPercent:70,autoAlpha:0,duration:1.1,ease:'expo.out'},'-=.9')
+  .from('.herocard .line>*, .top>*',{y:24,autoAlpha:0,stagger:.08,duration:.7,ease:'power3.out'},'-=.8');
+
+/* --- parallax e entradas --- */
+gsap.fromTo('.herocard .bg',{yPercent:0},{yPercent:-10,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.from('#setlist',{y:60,autoAlpha:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#sets',start:'top 85%'}});
+gsap.fromTo('#manifesto .shape',{rotation:-18,scale:.7},{rotation:14,scale:1.12,ease:'none',scrollTrigger:{trigger:'#manifesto',start:'top bottom',end:'bottom top',scrub:.6}});
+gsap.from('#manifesto h2',{y:80,autoAlpha:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#manifesto .in',start:'top 62%'}});
+$$('.prow').forEach((r,i)=>gsap.from(r,{xPercent:i%2?5:-5,ease:'none',scrollTrigger:{trigger:r,start:'top bottom',end:'bottom 40%',scrub:.5}}));
+gsap.from('.pl',{scale:.5,autoAlpha:0,stagger:.035,duration:.6,ease:'back.out(1.8)',scrollTrigger:{trigger:'#lugares h2',start:'top 75%'}});
+gsap.from('#rot',{y:90,autoAlpha:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#rot',start:'top 90%'}});
+gsap.fromTo('#bio .stk',{rotation:-30,y:60},{rotation:25,y:-40,ease:'none',scrollTrigger:{trigger:'#bio',start:'top bottom',end:'bottom top',scrub:.6}});
+$$('.bc').forEach((c,i)=>gsap.from(c,{y:100,rotation:i%2?5:-5,autoAlpha:0,duration:.9,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:c,start:'top 92%'}}));
+$$('.poly').forEach((p,i)=>gsap.fromTo(p,{y:70,rotation:i?10:-10},{y:-40,rotation:i?-5:5,ease:'none',scrollTrigger:{trigger:'#video',start:'top bottom',end:'bottom top',scrub:.6}}));
+gsap.from('.ytbox',{scale:.86,y:80,autoAlpha:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.vstage',start:'top 85%'}});
+gsap.from('.bcard,.dcard',{y:120,scale:.92,autoAlpha:0,duration:1,ease:'power3.out',stagger:.15,scrollTrigger:{trigger:'.bcard',start:'top 85%'}});
+gsap.fromTo('.bcard .who img',{yPercent:10,rotation:-5},{yPercent:-4,rotation:4,ease:'none',scrollTrigger:{trigger:'.bcard',start:'top bottom',end:'bottom top',scrub:.6}});
+gsap.fromTo('.dcard .stk',{rotation:-40},{rotation:60,ease:'none',scrollTrigger:{trigger:'.dcard',start:'top bottom',end:'bottom top',scrub:.6}});
+gsap.from('.fc',{y:80,autoAlpha:0,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.fgrid',start:'top 88%'}});
+gsap.from('.fwm',{yPercent:60,ease:'none',scrollTrigger:{trigger:'.fwm',start:'top bottom',end:'bottom bottom',scrub:true}});
+addEventListener('load',()=>ScrollTrigger.refresh());
+document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
